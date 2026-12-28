@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bharatiya Vidhi Granthalaya — Indian Constitution, Bare Acts &amp; Landmark Judgments Repository</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#f6f1e7',
+            ivory: '#fbf8f1',
+            linen: '#efe7d6',
+            forest: '#163228',
+            forestDark: '#0f241c',
+            gold: '#b8893c',
+            goldLight: '#d8b062',
+            crimson: '#7a2626',
+            ink: '#1f2622',
+            muted: '#57605a'
+          },
+          fontFamily: {
+            serif: ['Baskervville', 'Georgia', 'serif'],
+            deva: ['"Noto Serif Devanagari"', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-parchment: #f6f1e7;
+      --bg-ivory: #fbf8f1;
+      --forest: #163228;
+      --gold: #b8893c;
+      --border-warm: #dccfb8;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--bg-parchment);
+      color: #1f2622;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image: radial-gradient(rgba(184, 137, 60, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .font-editorial {
+      font-family: 'Baskervville', Georgia, serif;
+    }
+    .font-deva {
+      font-family: 'Noto Serif Devanagari', serif;
+    }
+
+    /* Stitched Cloth Book-Spine Card (Vedic Granthalaya signature) */
+    .book-card {
+      position: relative;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      cursor: pointer;
+    }
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -12px rgba(15, 36, 28, 0.35);
+    }
+    .book-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 18px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.38) 0%, rgba(255,255,255,0.08) 55%, rgba(0,0,0,0.22) 100%);
+      border-right: 1px dashed rgba(216, 176, 98, 0.55);
+    }
+    .book-inner-frame {
+      border: 1px solid rgba(216, 176, 98, 0.35);
+      border-radius: 0.5rem;
+    }
+
+    /* Highlight pulse when jumping to an Article / Section / Case */
+    @keyframes goldGlow {
+      0% { box-shadow: 0 0 0 0 rgba(184, 137, 60, 0.75); border-color: #b8893c; background-color: #fff8e7; }
+      50% { box-shadow: 0 0 0 10px rgba(184, 137, 60, 0.15); border-color: #b8893c; background-color: #fff5dc; }
+      100% { box-shadow: 0 0 0 0 rgba(184, 137, 60, 0); }
+    }
+    .jump-highlight {
+      animation: goldGlow 2.4s ease-out;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #efe7d6; }
+    ::-webkit-scrollbar-thumb { background: #c5b497; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a89370; }
+
+    /* Toast */
+    .toast-enter {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    .toast-exit {
+      transform: translateY(16px);
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-gold/25 selection:text-forestDark">
+
+  <!-- Sticky Top Navigation -->
+  <header class="sticky top-0 z-40 bg-forestDark/95 backdrop-blur border-b border-gold/30 text-parchment">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <a href="#top" class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-lg bg-gold/20 border border-gold/50 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v18"></path>
+              <path d="M5 7h14"></path>
+              <path d="M3 14l2-7 2 7a2.5 2.5 0 0 1-4 0z"></path>
+              <path d="M17 14l2-7 2 7a2.5 2.5 0 0 1-4 0z"></path>
+              <path d="M8 21h8"></path>
+            </svg>
+          </div>
+          <div class="truncate">
+            <div class="font-deva text-xs text-goldLight leading-tight tracking-wide">भारतीय विधि ग्रन्थालय</div>
+            <div class="font-editorial text-base sm:text-lg tracking-wide text-ivory truncate">Bharatiya Vidhi Granthalaya</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-5 text-xs uppercase tracking-widest text-parchment/85">
+          <a href="#collections" class="hover:text-goldLight transition-colors">Volumes</a>
+          <a href="#reader" class="hover:text-goldLight transition-colors">Legal Reader</a>
+          <a href="#mapper" class="hover:text-goldLight transition-colors">IPC ↔ BNS</a>
+          <a href="#preamble" class="hover:text-goldLight transition-colors">Preamble</a>
+          <a href="#playground" class="hover:text-goldLight transition-colors">JSON API</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="navBookmarksBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-gold/30 text-xs font-medium text-ivory transition-colors">
+            <svg class="w-3.5 h-3.5 text-goldLight" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3a2 2 0 0 0-2 2v16l8-4 8 4V5a2 2 0 0 0-2-2H6z"/></svg>
+            <span>Saved</span>
+            <span id="bookmarkCountBadge" class="px-1.5 py-0.5 rounded bg-gold text-forestDark font-bold text-[11px] leading-none">0</span>
+          </button>
+          <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-lg bg-white/10 text-ivory" aria-label="Toggle Menu">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Nav -->
+      <div id="mobileMenu" class="hidden md:hidden pb-3 pt-1 border-t border-gold/20 flex flex-wrap gap-3 text-xs uppercase tracking-wider text-parchment/90">
+        <a href="#collections" class="px-2 py-1 hover:text-goldLight">Volumes</a>
+        <a href="#reader" class="px-2 py-1 hover:text-goldLight">Legal Reader</a>
+        <a href="#mapper" class="px-2 py-1 hover:text-goldLight">IPC ↔ BNS</a>
+        <a href="#preamble" class="px-2 py-1 hover:text-goldLight">Preamble</a>
+        <a href="#playground" class="px-2 py-1 hover:text-goldLight">JSON API</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner (Vedic Granthalaya Editorial Format + Top-Right Big-Letter Curator Plaque) -->
+  <section id="top" class="relative overflow-hidden border-b-4 border-gold/60 bg-forestDark text-ivory">
+    <img src="hero.jpg" alt="Supreme Court of India Editorial Illustration" class="absolute inset-0 w-full h-full object-cover object-center opacity-40" />
+    <div class="absolute inset-0 bg-gradient-to-r from-forestDark/95 via-forestDark/80 to-forestDark/70"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-forestDark via-transparent to-forestDark/60"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
+      <!-- Top Row: Kicker on left + BIG-LETTER Curator Plaque on Top Right -->
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-8">
+        <div class="flex flex-wrap items-center gap-4">
+          <div class="rounded-lg overflow-hidden border-2 border-gold/70 shadow-lg bg-white/10 shrink-0">
+            <img src="flag.png" alt="National Flag of India" class="w-24 sm:w-28 h-auto block max-w-full" />
+          </div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/45 text-goldLight text-[11px] sm:text-xs font-semibold tracking-widest uppercase w-fit">
+            <span>Satyameva Jayate</span>
+            <span class="opacity-50">•</span>
+            <span>Updated December 2026</span>
+          </div>
+        </div>
+
+        <!-- Top-Right Big-Letter Curator Plaque (Matching Vedic Granthalaya) -->
+        <div class="lg:text-right bg-forestDark/75 backdrop-blur-md border border-gold/50 rounded-xl px-5 py-4 shadow-xl max-w-xl">
+          <div class="text-[10px] uppercase tracking-[0.22em] text-goldLight/90 font-semibold mb-1">Curator &amp; Archive Director</div>
+          <div class="font-editorial text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wide text-ivory leading-tight">
+            SHUBHAM KUMAR SINGH
+          </div>
+          <div class="text-sm sm:text-base font-semibold text-goldLight mt-1 tracking-wide">
+            ASSISTANT PROFESSOR
+          </div>
+          <div class="text-xs sm:text-sm text-parchment/85 mt-0.5">
+            Department of Science &amp; Humanities · S-VYASA Deemed to be University
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Hero Content -->
+      <div class="max-w-3xl">
+        <p class="font-deva text-lg sm:text-xl text-goldLight mb-2">भारतीय विधि ग्रन्थालय — संविधान, अधिनियम एवं सर्वोच्च निर्णय कोष</p>
+        <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl text-ivory leading-tight tracking-tight">
+          Bharatiya Vidhi Granthalaya
+        </h1>
+        <p class="mt-4 text-sm sm:text-base text-parchment/90 leading-relaxed max-w-2xl">
+          A unified, audio-visual digital legal repository uniting the <strong>Constitution of India</strong> (updated through the 107th Amendment Act, Dec 2026), major <strong>Indian Bare Acts</strong> (including BNS, BNSS &amp; BSA 2023 and the Four Labour Codes), and <strong>44 Landmark Supreme Court Judgments</strong> (1950–2026) with instant reference jump and structured JSON export.
+        </p>
+
+        <!-- Primary Action Buttons + Audio Resonance Toggle -->
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#collections" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold hover:bg-goldLight text-forestDark font-semibold text-sm transition-colors shadow-md">
+            <span>Browse 6 Legal Volumes</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#reader" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 border border-gold/40 text-ivory font-medium text-sm transition-colors">
+            <span>Open Legal Reader</span>
+          </a>
+          <button id="heroDroneBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-forest/90 hover:bg-forest border border-gold/50 text-goldLight font-medium text-sm transition-colors">
+            <span id="heroDroneDot" class="w-2.5 h-2.5 rounded-full bg-gold/50"></span>
+            <span id="heroDroneLabel">Start Study Resonance</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Institutional Verified Stats Strip -->
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 pt-6 border-t border-gold/25">
+        <div class="bg-forestDark/65 backdrop-blur rounded-lg px-4 py-3 border border-gold/25">
+          <div class="font-editorial text-2xl sm:text-3xl text-goldLight">107</div>
+          <div class="text-xs text-parchment/80 mt-0.5">Constitutional Amendments (incl. 107th Act, 12 Dec 2026)</div>
+        </div>
+        <div class="bg-forestDark/65 backdrop-blur rounded-lg px-4 py-3 border border-gold/25">
+          <div class="font-editorial text-2xl sm:text-3xl text-goldLight">1,059</div>
+          <div class="text-xs text-parchment/80 mt-0.5">Sections across BNS (358), BNSS (531) &amp; BSA (170)</div>
+        </div>
+        <div class="bg-forestDark/65 backdrop-blur rounded-lg px-4 py-3 border border-gold/25">
+          <div class="font-editorial text-2xl sm:text-3xl text-goldLight">44</div>
+          <div class="text-xs text-parchment/80 mt-0.5">Landmark Supreme Court Verdicts (1950–2026 INSC)</div>
+        </div>
+        <div class="bg-forestDark/65 backdrop-blur rounded-lg px-4 py-3 border border-gold/25">
+          <div class="font-editorial text-2xl sm:text-3xl text-goldLight">38 Judges</div>
+          <div class="text-xs text-parchment/80 mt-0.5">SC Sanctioned Strength (May 2026) · 53rd CJI Surya Kant</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-16">
+
+    <!-- Section 1: 6 Stitched Cloth Book-Spine Collection Cards -->
+    <section id="collections" class="scroll-mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+        <div>
+          <div class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Six Archival Volumes</div>
+          <h2 class="font-editorial text-3xl sm:text-4xl text-forestDark mt-1">Select a Volume to Open</h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Click any cloth-bound volume to launch it directly in the Audio-Visual Legal Reader below with instant article, section, and case-law jumping.
+        </p>
+      </div>
+
+      <div id="collectionGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Section 2: Audio-Visual Legal Reader + Direct Jump Bar -->
+    <section id="reader" class="scroll-mt-20">
+      <div class="bg-ivory border border-[#dccfb8] rounded-2xl shadow-lg overflow-hidden">
+
+        <!-- Reader Header + Audio Resonance Canvas -->
+        <div class="bg-forestDark text-ivory px-5 sm:px-7 py-5 border-b border-gold/30">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-[0.2em] text-goldLight font-semibold">Audio-Visual Legal Reader</div>
+              <h2 id="activeVolumeHeading" class="font-editorial text-2xl sm:text-3xl text-ivory mt-0.5">Constitution of India</h2>
+              <p id="activeVolumeSubtitle" class="text-xs sm:text-sm text-parchment/80 mt-0.5">Preamble, Core Articles &amp; Landmark Amendments (1950–2026)</p>
+            </div>
+
+            <!-- Live Audio Resonance Visualizer + Speech Controls -->
+            <div class="flex flex-wrap items-center gap-3 bg-white/5 border border-gold/30 rounded-xl px-3.5 py-2.5">
+              <canvas id="waveformCanvas" width="140" height="34" class="rounded bg-forestDark/80 border border-gold/20"></canvas>
+              <div class="flex items-center gap-2">
+                <select id="speechRateSelect" aria-label="Speech Speed" class="bg-forestDark text-parchment text-xs border border-gold/35 rounded-lg px-2 py-1.5 focus:outline-none focus:border-goldLight">
+                  <option value="0.85">0.85x</option>
+                  <option value="1" selected>1.0x</option>
+                  <option value="1.15">1.15x</option>
+                  <option value="1.3">1.3x</option>
+                </select>
+                <button id="stopSpeechBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-crimson/80 hover:bg-crimson text-ivory text-xs font-medium transition-colors">
+                  Stop Audio
+                </button>
+                <button id="readerDroneBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-gold/20 hover:bg-gold/30 border border-gold/45 text-goldLight text-xs font-medium transition-colors">
+                  Drone: Off
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Volume Switcher Tabs -->
+          <div id="volumeTabs" class="mt-5 flex flex-wrap gap-2">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Direct Jump & Search Toolbar (Matching Vedic Granthalaya's Sutra Jump Bar) -->
+        <div class="bg-linen/80 border-b border-[#dccfb8] px-5 sm:px-7 py-4 space-y-3">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+            <!-- Sub-category / Topic Filter -->
+            <div class="md:col-span-3">
+              <label for="topicFilterSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Filter by Category</label>
+              <select id="topicFilterSelect" class="w-full rounded-lg border border-[#cfc0a5] bg-ivory px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-gold/50">
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+
+            <!-- Jump Dropdown -->
+            <div class="md:col-span-4">
+              <label for="jumpSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Jump to Entry</label>
+              <select id="jumpSelect" class="w-full rounded-lg border border-[#cfc0a5] bg-ivory px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-gold/50">
+                <option value="">Select Article / Section / Case...</option>
+              </select>
+            </div>
+
+            <!-- Direct Reference Jump Input (Go to Art 21, BNS 103, IPC 302, 1973, 2026) -->
+            <div class="md:col-span-5">
+              <label for="directJumpInput" class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Direct Go To (e.g. Art 21, 107, BNS 103, IPC 302, 1973, 2026)</label>
+              <div class="flex gap-2">
+                <input id="directJumpInput" type="text" placeholder="Type Art 368, BNS 103, Puttaswamy, 2026..." class="flex-1 min-w-0 rounded-lg border border-[#cfc0a5] bg-ivory px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-gold/50" />
+                <button id="directJumpBtn" type="button" class="px-4 py-2 rounded-lg bg-forest hover:bg-forestDark text-ivory text-sm font-semibold transition-colors shrink-0">
+                  Go
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full-Text Search & Scope Bar -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div class="relative flex-1">
+              <svg class="w-4 h-4 text-muted absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="searchInput" type="text" placeholder="Full-text search across titles, sections, holdings, articles, benches..." class="w-full rounded-lg border border-[#cfc0a5] bg-ivory pl-9 pr-9 py-2 text-sm text-ink placeholder:text-muted/70 focus:outline-none focus:ring-2 focus:ring-gold/50" />
+              <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-muted hover:text-crimson font-semibold px-1.5 py-0.5">Clear</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 text-xs">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-ink font-medium">
+                <input id="globalSearchToggle" type="checkbox" class="rounded border-[#cfc0a5] text-forest focus:ring-gold" />
+                <span>Search all 6 volumes</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer text-ink font-medium">
+                <input id="bookmarksOnlyToggle" type="checkbox" class="rounded border-[#cfc0a5] text-forest focus:ring-gold" />
+                <span>Bookmarks only</span>
+              </label>
+              <span id="resultCountLabel" class="px-2.5 py-1 rounded-full bg-forest/10 text-forest font-semibold">0 entries</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Entries List Container -->
+        <div id="entriesContainer" class="p-5 sm:p-7 space-y-4">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Criminal Law Section Mapper (IPC <-> BNS | CrPC <-> BNSS | IEA <-> BSA) -->
+    <section id="mapper" class="scroll-mt-20">
+      <div class="bg-ivory border border-[#dccfb8] rounded-2xl shadow-md overflow-hidden">
+        <div class="px-5 sm:px-7 py-5 bg-linen/70 border-b border-[#dccfb8] flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-[0.2em] text-crimson font-semibold">1 July 2024 Criminal Law Transition</div>
+            <h2 class="font-editorial text-2xl sm:text-3xl text-forestDark mt-0.5">IPC ↔ BNS · CrPC ↔ BNSS · IEA ↔ BSA Section Mapper</h2>
+            <p class="text-xs sm:text-sm text-muted mt-1">Offences committed before 1 July 2024 remain governed by IPC/CrPC/IEA; offences on or after 1 July 2024 fall under BNS, BNSS &amp; BSA 2023.</p>
+          </div>
+          <div class="flex flex-wrap gap-2" id="mapperFilterBtns">
+            <button type="button" data-map-filter="all" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest text-ivory">All Codes</button>
+            <button type="button" data-map-filter="BNS" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-ivory border border-[#cfc0a5] text-ink hover:border-gold">IPC → BNS</button>
+            <button type="button" data-map-filter="BNSS" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-ivory border border-[#cfc0a5] text-ink hover:border-gold">CrPC → BNSS</button>
+            <button type="button" data-map-filter="BSA" class="map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-ivory border border-[#cfc0a5] text-ink hover:border-gold">IEA → BSA</button>
+          </div>
+        </div>
+
+        <div class="p-5 sm:p-7">
+          <div class="mb-4">
+            <input id="mapperSearchInput" type="text" placeholder="Filter mapping by section or offence (e.g., 302, 103, Anticipatory Bail, 438, Zero FIR, 63, Sedition)..." class="w-full rounded-lg border border-[#cfc0a5] bg-parchment/60 px-4 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-gold/50" />
+          </div>
+          <div class="overflow-x-auto rounded-xl border border-[#dccfb8]">
+            <table class="min-w-full text-left text-sm">
+              <thead class="bg-forestDark text-parchment text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3">Code</th>
+                  <th class="px-4 py-3">Legacy Section</th>
+                  <th class="px-4 py-3">New Section (2023)</th>
+                  <th class="px-4 py-3">Subject &amp; Key Change</th>
+                </tr>
+              </thead>
+              <tbody id="mapperTableBody" class="divide-y divide-[#e6dbc7] bg-ivory">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Multilingual Preamble & Constitutional Essence -->
+    <section id="preamble" class="scroll-mt-20">
+      <div class="bg-ivory border-2 border-gold/45 rounded-2xl shadow-md p-6 sm:p-8 relative overflow-hidden">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#dccfb8]">
+          <div>
+            <div class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Soul of the Republic · Multilingual Essence</div>
+            <h2 class="font-editorial text-2xl sm:text-3xl text-forestDark mt-0.5">Preamble to the Constitution of India</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="preambleLangSelect" aria-label="Select Preamble Language" class="rounded-lg border border-[#cfc0a5] bg-parchment px-3 py-2 text-sm font-medium text-forestDark focus:outline-none focus:ring-2 focus:ring-gold/50">
+              <option value="en">English (Official Text)</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="sa">संस्कृतम् (Sanskrit)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            </select>
+            <button id="recitePreambleBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-forest hover:bg-forestDark text-ivory text-xs font-semibold transition-colors">
+              <span>Listen</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 bg-parchment/80 border border-[#dccfb8] rounded-xl p-5 sm:p-6">
+            <div id="preambleTitle" class="font-editorial text-xl text-crimson font-semibold mb-3">WE, THE PEOPLE OF INDIA</div>
+            <p id="preambleText" class="text-base sm:text-lg leading-relaxed text-ink font-editorial"></p>
+            <div id="preambleFootnote" class="mt-4 pt-3 border-t border-[#dccfb8] text-xs text-muted"></div>
+          </div>
+          <div class="lg:col-span-4 space-y-3">
+            <div class="rounded-xl bg-forestDark text-parchment p-4 border border-gold/30">
+              <div class="text-[11px] uppercase tracking-widest text-goldLight font-semibold">Constitutional Milestones</div>
+              <ul class="mt-2.5 space-y-2 text-xs leading-relaxed text-parchment/90">
+                <li><strong>9 Dec 1946:</strong> First meeting of the Constituent Assembly (389 original members; 299 after Partition; President Dr. Rajendra Prasad).</li>
+                <li><strong>42nd Amendment (1976):</strong> Inserted <em>Socialist</em>, <em>Secular</em>, and <em>Integrity</em> into the Preamble.</li>
+                <li><strong>Kesavananda Bharati (1973):</strong> Overruled <em>Berubari Union (1960)</em>; held the Preamble is an integral part reflecting the Basic Structure.</li>
+                <li><strong>107th Amendment (12 Dec 2026):</strong> Immediate 33% Women's Reservation via 50% seat increase &amp; substituted Art. 334A.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Dark-Theme JSON & Citation Playground (Vedic Granthalaya signature) -->
+    <section id="playground" class="scroll-mt-20">
+      <div class="bg-[#0e1915] text-[#e7e2d7] rounded-2xl border border-gold/35 shadow-xl overflow-hidden">
+        <div class="px-5 sm:px-7 py-4 bg-[#14241e] border-b border-gold/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="text-[11px] uppercase tracking-[0.2em] text-goldLight font-semibold">Developer &amp; Researcher API</div>
+            <h2 class="font-editorial text-2xl text-ivory mt-0.5">JSON &amp; Legal Dataset Playground</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="jsonEndpointSelect" aria-label="Select JSON Dataset" class="bg-[#0b1411] border border-gold/40 text-goldLight text-xs font-mono rounded-lg px-3 py-2 focus:outline-none">
+              <option value="constitution">/api/v1/constitution.json</option>
+              <option value="criminal">/api/v1/criminal-codes-2023.json</option>
+              <option value="civil">/api/v1/bare-acts-civil.json</option>
+              <option value="governance">/api/v1/bare-acts-governance.json</option>
+              <option value="judgments_classic">/api/v1/judgments-1950-2019.json</option>
+              <option value="judgments_recent">/api/v1/judgments-2023-2026.json</option>
+              <option value="mapper">/api/v1/ipc-bns-mapper.json</option>
+              <option value="selected">/api/v1/inspected-entry.json</option>
+            </select>
+            <button id="copyJsonBtn" type="button" class="px-3 py-2 rounded-lg bg-gold/20 hover:bg-gold/30 border border-gold/45 text-goldLight text-xs font-semibold transition-colors">
+              Copy JSON
+            </button>
+            <button id="downloadJsonBtn" type="button" class="px-3 py-2 rounded-lg bg-gold hover:bg-goldLight text-forestDark text-xs font-semibold transition-colors">
+              Download .json
+            </button>
+          </div>
+        </div>
+        <div class="p-5 sm:p-6">
+          <div class="flex items-center justify-between text-xs font-mono text-parchment/60 mb-2">
+            <span id="jsonMetaLabel">GET /api/v1/constitution.json · 200 OK</span>
+            <span id="jsonSizeLabel">0 KB</span>
+          </div>
+          <pre id="jsonOutput" class="font-mono text-xs sm:text-[13px] leading-relaxed text-[#d9e7df] bg-[#08100d] border border-gold/20 rounded-xl p-4 max-h-96 overflow-auto whitespace-pre-wrap break-words"></pre>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Editorial Footer -->
+  <footer class="bg-forestDark text-parchment/85 border-t-4 border-gold/50 mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-deva text-sm text-goldLight">भारतीय विधि ग्रन्थालय · सत्यमेव जयते</div>
+        <div class="font-editorial text-xl text-ivory">Bharatiya Vidhi Granthalaya</div>
+        <p class="text-xs text-parchment/70 mt-1">Educational &amp; Research Repository of the Constitution of India, Indian Bare Acts &amp; Landmark Supreme Court Judgments. For legal proceedings, consult official Gazette notifications and certified Court copies.</p>
+      </div>
+      <div class="sm:text-right shrink-0">
+        <div class="font-editorial text-lg text-goldLight font-semibold">Shubham Kumar Singh</div>
+        <div class="text-xs text-parchment/80">Assistant Professor · Dept. of Science &amp; Humanities</div>
+        <div class="text-xs text-parchment/65">S-VYASA Deemed to be University</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- In-page Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none transition-all duration-300 toast-exit">
+    <div class="bg-forestDark text-ivory border border-gold/60 rounded-xl px-4 py-2.5 shadow-2xl text-sm flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-goldLight"></span>
+      <span id="toastText">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. VERIFIED ARCHIVAL LEGAL DATASETS (GROUNDED IN DEC 2026 SOURCES)
+    // =========================================================================
+    const VOLUMES = [
+      {
+        id: 'constitution',
+        deva: 'भारत का संविधान',
+        title: 'Constitution of India',
+        subtitle: 'Core Articles, Schedules & Amendments (up to 107th Act, Dec 2026)',
+        spineColor: 'from-[#17362b] to-[#0f241c]',
+        badge: '24 Key Provisions',
+        description: 'Fundamental Rights, DPSPs, Judicial Review, Federalism, Emergency Powers, and landmark amendments including the 107th Amendment Act (12 Dec 2026).'
+      },
+      {
+        id: 'criminal',
+        deva: 'नवीन दाण्डिक संहिताएँ',
+        title: 'New Criminal Codes (2023)',
+        subtitle: 'BNS (358) · BNSS (531) · BSA (170) — Effective 1 July 2024',
+        spineColor: 'from-[#5a1f24] to-[#391216]',
+        badge: '19 Key Sections',
+        description: 'India\'s three criminal codes replacing the IPC 1860, CrPC 1973, and Indian Evidence Act 1872, with full section-by-section transition references.'
+      },
+      {
+        id: 'civil',
+        deva: 'दीवानी एवं वाणिज्यिक विधि',
+        title: 'Civil & Commercial Bare Acts',
+        subtitle: 'Contract Act 1872 · CPC 1908 · TPA 1882 · HMA 1955 · Companies · Consumer',
+        spineColor: 'from-[#22354a] to-[#13202e]',
+        badge: '14 Statutory Entries',
+        description: 'Foundational civil, property, family, corporate, and consumer protection statutes with enacted Act numbers and high-frequency bare act sections.'
+      },
+      {
+        id: 'governance',
+        deva: 'शासन, डिजिटल एवं श्रम विधि',
+        title: 'Governance, Digital & Labour Acts',
+        subtitle: 'RTI 2005 · IT Act 2000 · DPDP 2023 · POSH 2013 · Four Labour Codes',
+        spineColor: 'from-[#42321b] to-[#291e10]',
+        badge: '12 Statutory Entries',
+        description: 'Transparency, cyber law, digital personal data protection, workplace safety, anti-money laundering, education, and the Four Labour Codes (Nov 2025).'
+      },
+      {
+        id: 'judgments_classic',
+        deva: 'ऐतिहासिक सर्वोच्च निर्णय',
+        title: 'Classic SC Judgments (1950–2019)',
+        subtitle: '30 Foundational Supreme Court Rulings — Gopalan to Joseph Shine',
+        spineColor: 'from-[#2b2442] to-[#1a1529]',
+        badge: '30 Landmark Cases',
+        description: 'The bedrock of Indian constitutional jurisprudence: Basic Structure, Golden Triangle, Secularism, Reservations, Privacy, and Custodial Safeguards.'
+      },
+      {
+        id: 'judgments_recent',
+        deva: 'नवीनतम संवैधानिक निर्णय',
+        title: 'Recent SC Judgments (2023–2026)',
+        subtitle: '14 Constitution Bench & Landmark Verdicts — Art. 370 to 2026 INSC',
+        spineColor: 'from-[#1e3d3a] to-[#112624]',
+        badge: '14 Recent Verdicts',
+        description: 'Electoral Bonds, Article 370, SC/ST Sub-Classification, Property Owners Association, Sita Soren, and 2026 rulings on Passive Euthanasia & AI Citations.'
+      }
+    ];
+
+    const ENTRIES = {
+      constitution: [
+        {
+          id: 'const-preamble', ref: 'Preamble', aliases: ['preamble', '0'], category: 'Preamble & Identity', status: 'Integral Part (Basic Structure)',
+          title: 'The Preamble — Sovereign, Socialist, Secular, Democratic Republic',
+          summary: 'Declares India a Sovereign, Socialist, Secular, Democratic Republic securing Justice, Liberty, Equality, and Fraternity. The 42nd Amendment Act (1976) inserted "Socialist", "Secular", and "Integrity". In Kesavananda Bharati (1973), a 13-judge bench overruled Berubari Union (1960) and held the Preamble is an integral part of the Constitution reflecting its Basic Structure.',
+          tags: ['42nd Amendment 1976', 'Kesavananda Bharati 1973', 'LIC of India 1995'],
+          citation: 'Constitution of India, Preamble (amended by 42nd Amendment Act, 1976)'
+        },
+        {
+          id: 'const-13', ref: 'Art. 13', aliases: ['13', 'art 13', 'article 13'], category: 'Fundamental Rights', status: 'Part III',
+          title: 'Article 13 — Laws Inconsistent with or in Derogation of Fundamental Rights',
+          summary: 'Declares pre-constitutional laws void to the extent of inconsistency with Part III and prohibits the State from making any law that takes away or abridges Fundamental Rights. Central to the Golaknath (1967) and Kesavananda Bharati (1973) debates on whether constitutional amendments under Article 368 fall within "law".',
+          tags: ['Judicial Review', 'Golaknath 1967', 'Kesavananda 1973'],
+          citation: 'Constitution of India, Part III, Article 13'
+        },
+        {
+          id: 'const-14', ref: 'Art. 14', aliases: ['14', 'art 14', 'article 14'], category: 'Fundamental Rights', status: 'Golden Triangle',
+          title: 'Article 14 — Equality Before Law & Equal Protection of Laws',
+          summary: 'Guarantees that the State shall not deny to any person equality before the law or the equal protection of the laws within the territory of India. Forms the Golden Triangle alongside Articles 19 and 21 (Maneka Gandhi, 1978) and anchors arbitrariness review across Navtej Singh Johar (2018), Joseph Shine (2018), and Davinder Singh (2024).',
+          tags: ['Right to Equality', 'Golden Triangle', 'Maneka Gandhi 1978'],
+          citation: 'Constitution of India, Part III, Article 14'
+        },
+        {
+          id: 'const-15', ref: 'Art. 15', aliases: ['15', 'art 15', 'article 15'], category: 'Fundamental Rights', status: 'Part III',
+          title: 'Article 15 — Prohibition of Discrimination & Affirmative Action',
+          summary: 'Prohibits State discrimination on grounds only of religion, race, caste, sex, or place of birth, while enabling special provisions for women, children, and socially and educationally backward classes (Article 15(4)), SC/STs, and EWS. Core to Indra Sawhney (1992), Vishaka (1997), and Navtej Singh Johar (2018).',
+          tags: ['Art. 15(4)', 'Non-Discrimination', 'Indra Sawhney 1992'],
+          citation: 'Constitution of India, Part III, Article 15'
+        },
+        {
+          id: 'const-16', ref: 'Art. 16', aliases: ['16', 'art 16', 'article 16', '16(4)', '16(4a)'], category: 'Fundamental Rights', status: 'Part III',
+          title: 'Article 16 — Equality of Opportunity in Public Employment',
+          summary: 'Guarantees equality of opportunity in matters of public employment. Article 16(4) enables reservations for backward classes (27% OBC quota, 50% ceiling, and creamy layer exclusion upheld in Indra Sawhney, 1992); Parliament subsequently inserted Article 16(4A) to permit reservation in promotions for SCs and STs.',
+          tags: ['Art. 16(4)', 'Art. 16(4A)', 'Davinder Singh 2024'],
+          citation: 'Constitution of India, Part III, Article 16'
+        },
+        {
+          id: 'const-19', ref: 'Art. 19', aliases: ['19', 'art 19', 'article 19', '19(1)(a)'], category: 'Fundamental Rights', status: 'Golden Triangle',
+          title: 'Article 19 — Protection of Six Freedoms (Speech, Expression, Trade)',
+          summary: 'Secures freedom of speech and expression (Art. 19(1)(a)), assembly, association, movement, residence, and profession/trade (Art. 19(1)(g)). Voters\' right to information on political funding under Art. 19(1)(a) led the 5-judge Constitution Bench to strike down the Electoral Bonds Scheme in ADR v. Union of India (2024).',
+          tags: ['Romesh Thappar 1950', 'Shreya Singhal 2015', 'Electoral Bonds 2024'],
+          citation: 'Constitution of India, Part III, Article 19'
+        },
+        {
+          id: 'const-21', ref: 'Art. 21', aliases: ['21', 'art 21', 'article 21'], category: 'Fundamental Rights', status: 'Golden Triangle',
+          title: 'Article 21 — Protection of Life and Personal Liberty',
+          summary: 'No person shall be deprived of life or personal liberty except according to procedure established by law. Expanded by Maneka Gandhi (1978) to require "fair, just, and reasonable" due process, encompassing dignity (Francis Coralie Mullin 1981), livelihood (Olga Tellis 1985), privacy (Puttaswamy 2017), and passive euthanasia (Common Cause 2018; Harish Rana 2026).',
+          tags: ['Maneka Gandhi 1978', 'Puttaswamy 2017', 'Harish Rana 2026'],
+          citation: 'Constitution of India, Part III, Article 21'
+        },
+        {
+          id: 'const-25-28', ref: 'Arts. 25–28', aliases: ['25', '26', '27', '28', 'art 25'], category: 'Fundamental Rights', status: 'Secularism',
+          title: 'Articles 25–28 — Freedom of Conscience & Religion',
+          summary: 'Guarantees freedom of conscience and the right freely to profess, practise, and propagate religion subject to public order, morality, and health, alongside freedom to manage religious affairs and prohibition of religious taxation or state-funded religious instruction. Secularism was affirmed as a basic feature in S.R. Bommai (1994).',
+          tags: ['Secularism', 'S.R. Bommai 1994', 'Shayara Bano 2017'],
+          citation: 'Constitution of India, Part III, Articles 25–28'
+        },
+        {
+          id: 'const-31b', ref: 'Art. 31B', aliases: ['31b', 'art 31b', 'ninth schedule', '9th schedule'], category: 'Fundamental Rights', status: 'Ninth Schedule',
+          title: 'Article 31B & Ninth Schedule — Validation of Certain Acts',
+          summary: 'Protects Acts placed in the Ninth Schedule from challenge on Fundamental Rights grounds. However, Waman Rao (1981) and the 9-judge bench in I.R. Coelho v. State of Tamil Nadu (2007) ruled there is no blanket immunity for laws inserted after 24 April 1973 (the Kesavananda Bharati date) if they violate the Basic Structure.',
+          tags: ['Ninth Schedule', 'Waman Rao 1981', 'I.R. Coelho 2007'],
+          citation: 'Constitution of India, Article 31B & Ninth Schedule'
+        },
+        {
+          id: 'const-31c', ref: 'Art. 31C', aliases: ['31c', 'art 31c'], category: 'Fundamental Rights', status: 'FR–DPSP Balance',
+          title: 'Article 31C — Saving of Laws Giving Effect to Certain Directive Principles',
+          summary: 'Saves laws giving effect to Articles 39(b) and 39(c) from challenge under Articles 14 and 19. Minerva Mills (1980) struck down the 42nd Amendment\'s expansion of Art. 31C to all DPSPs, affirming FR–DPSP harmony as a Basic Structure feature. Reaffirmed as surviving in Property Owners Association (2024).',
+          tags: ['Minerva Mills 1980', 'Property Owners 2024', 'Art. 39(b)'],
+          citation: 'Constitution of India, Article 31C'
+        },
+        {
+          id: 'const-32', ref: 'Art. 32', aliases: ['32', 'art 32', 'article 32', 'writs'], category: 'Constitutional Remedies', status: 'Heart & Soul',
+          title: 'Article 32 — Right to Constitutional Remedies (Supreme Court Writs)',
+          summary: 'Empowers citizens to move the Supreme Court directly for enforcement of Fundamental Rights through writs of Habeas Corpus, Mandamus, Prohibition, Quo Warranto, and Certiorari. Anchored Public Interest Litigation (PIL) and landmark interventions such as Vishaka (1997).',
+          tags: ['Writ Jurisdiction', 'PIL', 'Fundamental Right'],
+          citation: 'Constitution of India, Part III, Article 32'
+        },
+        {
+          id: 'const-39b', ref: 'Art. 39(b)', aliases: ['39b', '39(b)', 'art 39'], category: 'Directive Principles (Part IV)', status: 'DPSP',
+          title: 'Article 39(b) — Distribution of Material Resources of the Community',
+          summary: 'Directs the State to secure that the ownership and control of the material resources of the community are so distributed as best to subserve the common good. Examined by a 9-judge Constitution Bench in Property Owners Association v. State of Maharashtra (Nov 2024).',
+          tags: ['DPSP', 'Property Owners Association 2024', 'Art. 31C'],
+          citation: 'Constitution of India, Part IV, Article 39(b)'
+        },
+        {
+          id: 'const-54-55', ref: 'Arts. 54–55', aliases: ['54', '55', 'art 54', 'president'], category: 'Union Executive', status: 'Amended Dec 2026',
+          title: 'Articles 54 & 55 — Election of the President (107th Amendment 2026)',
+          summary: 'Governs the Presidential electoral college. By the Constitution (107th Amendment) Act, 2026 (assented 12 December 2026), the Explanation to Articles 54–55 was amended so "State" includes the Union Territory of Jammu and Kashmir alongside NCT of Delhi and Puducherry, and the census freeze proviso was extended until 2051.',
+          tags: ['107th Amendment 2026', 'J&K Electoral College', 'Until 2051'],
+          citation: 'Constitution of India, Articles 54–55 (amended by 107th Amendment Act, 2026)'
+        },
+        {
+          id: 'const-81', ref: 'Art. 81', aliases: ['81', 'art 81', 'lok sabha'], category: 'Parliament', status: 'Amended Dec 2026',
+          title: 'Article 81 — Composition of the House of the People (Lok Sabha)',
+          summary: 'Amended by the Constitution (107th Amendment) Act, 2026 (12 Dec 2026): raises the maximum Lok Sabha seats from States from 530 to 815 and from Union Territories from 20 to 35, implementing a 50% increase per State/UT to give immediate effect to one-third Women\'s Reservation upon delimitation.',
+          tags: ['815 States + 35 UTs', '107th Amendment 2026', 'Delimitation'],
+          citation: 'Constitution of India, Article 81 (amended by 107th Amendment Act, 2026)'
+        },
+        {
+          id: 'const-141-143', ref: 'Arts. 141–143', aliases: ['141', '142', '143', 'art 142'], category: 'Supreme Court', status: 'Sanctioned: 38 Judges',
+          title: 'Articles 141, 142 & 143 — Binding Precedent, Complete Justice & Advisory Jurisdiction',
+          summary: 'Art. 141 makes Supreme Court law binding on all courts; Art. 142 empowers decrees for "complete justice" (ordinary statutes cannot curtail Art. 142); Art. 143 provides Presidential advisory references. Effective 16 May 2026, the Supreme Court (Number of Judges) Amendment Act, 2026 raised sanctioned strength from 34 to 38 (CJI + 37).',
+          tags: ['38 Judges (May 2026)', 'CJI Surya Kant', 'Complete Justice'],
+          citation: 'Constitution of India, Part V, Articles 141–143'
+        },
+        {
+          id: 'const-170', ref: 'Art. 170', aliases: ['170', 'art 170', 'assembly'], category: 'State Legislature', status: 'Amended Dec 2026',
+          title: 'Article 170 — Composition of State Legislative Assemblies',
+          summary: 'Amended by the Constitution (107th Amendment) Act, 2026 (12 Dec 2026): raises the maximum strength of a State Legislative Assembly from 500 to 650 members and extends the delimitation freeze reference period until the year 2051.',
+          tags: ['Max 650 Seats', '107th Amendment 2026', 'State Assemblies'],
+          citation: 'Constitution of India, Article 170 (amended by 107th Amendment Act, 2026)'
+        },
+        {
+          id: 'const-226', ref: 'Art. 226', aliases: ['226', 'art 226'], category: 'High Courts', status: 'Writ Power',
+          title: 'Article 226 — Power of High Courts to Issue Certain Writs',
+          summary: 'Grants High Courts broad writ jurisdiction not only for Fundamental Rights but also "for any other purpose". Part of the Constitution\'s Basic Structure of judicial review.',
+          tags: ['High Courts', 'Judicial Review', 'Writs'],
+          citation: 'Constitution of India, Part VI, Article 226'
+        },
+        {
+          id: 'const-300a', ref: 'Art. 300A', aliases: ['300a', 'art 300a', 'property'], category: 'Constitutional Rights', status: 'Right to Property',
+          title: 'Article 300A — Persons Not to Be Deprived of Property Save by Authority of Law',
+          summary: 'Establishes the constitutional right to property after removal from Part III. In K.T. Plantation v. State of Karnataka (2011), the Supreme Court examined constitutional limitations on deprivation of property under Article 300A.',
+          tags: ['K.T. Plantation 2011', 'Right to Property'],
+          citation: 'Constitution of India, Part XII, Article 300A'
+        },
+        {
+          id: 'const-334a', ref: 'Art. 334A', aliases: ['334a', 'art 334a', 'women reservation', '106', '107'], category: 'Special Provisions', status: 'Substituted Dec 2026',
+          title: 'Article 334A — One-Third Reservation of Seats for Women',
+          summary: 'Originally inserted by the 106th Amendment Act (2023) and substituted by the 107th Amendment Act (12 Dec 2026). Mandates that one-third women\'s reservation in the Lok Sabha, State Assemblies, and Assemblies of Delhi, Puducherry, and J&K shall take effect immediately after the first delimitation increasing seats by 50%, for 15 years (extendable by Parliament).',
+          tags: ['33% Women Reservation', '106th Act 2023', '107th Act 2026'],
+          citation: 'Constitution of India, Article 334A (substituted by 107th Amendment Act, 2026)'
+        },
+        {
+          id: 'const-356', ref: 'Art. 356', aliases: ['356', 'art 356', 'president rule'], category: 'Emergency Provisions', status: 'Federal Restraint',
+          title: 'Article 356 — Provisions in Case of Failure of Constitutional Machinery in States',
+          summary: 'Authorises President\'s Rule in a State. Curtailed against arbitrary misuse by the 9-judge bench in S.R. Bommai v. Union of India (1994), which held Article 356 proclamations are subject to judicial review and legislative majority must be tested on the floor of the House.',
+          tags: ['President\'s Rule', 'S.R. Bommai 1994', 'Floor Test'],
+          citation: 'Constitution of India, Part XVIII, Article 356'
+        },
+        {
+          id: 'const-368', ref: 'Art. 368', aliases: ['368', 'art 368', 'amendment'], category: 'Amendments', status: 'Basic Structure Limit',
+          title: 'Article 368 — Power of Parliament to Amend the Constitution & Procedure',
+          summary: 'Sets out special-majority and state-ratification procedures for constitutional amendments. Under Kesavananda Bharati (1973) and Minerva Mills (1980), Parliament\'s amending power under Article 368 is wide but limited—it cannot destroy or alter the Basic Structure.',
+          tags: ['Basic Structure', 'Kesavananda 1973', 'Minerva Mills 1980'],
+          citation: 'Constitution of India, Part XX, Article 368'
+        },
+        {
+          id: 'const-370', ref: 'Art. 370', aliases: ['370', 'art 370', 'jammu'], category: 'Temporary & Special', status: 'Upheld Dec 2023',
+          title: 'Article 370 — Temporary Provisions with Respect to Jammu & Kashmir',
+          summary: 'Provided special constitutional framework for Jammu & Kashmir. In August 2019, Presidential Orders C.O. 272 and 273 ended its special-status framework alongside the J&K Reorganisation Act, 2019. Upheld by a 5-judge Constitution Bench in In Re: Article 370 (2023).',
+          tags: ['In Re Article 370 (2023)', 'Federalism', 'J&K'],
+          citation: 'Constitution of India, Part XXI, Article 370'
+        },
+        {
+          id: 'const-amend-61', ref: '61st Amend.', aliases: ['61', '61st', 'voting age'], category: 'Landmark Amendments', status: 'Enacted 1988',
+          title: 'Constitution (61st Amendment) Act, 1988 — Universal Adult Suffrage at 18',
+          summary: 'Reduced the minimum voting age for elections to the Lok Sabha and State Legislative Assemblies from 21 years to 18 years, dramatically expanding democratic participation.',
+          tags: ['Voting Age 21→18', 'Democracy', '1988'],
+          citation: 'The Constitution (Sixty-First Amendment) Act, 1988'
+        },
+        {
+          id: 'const-amend-107', ref: '107th Amend.', aliases: ['107', '107th', '2026', 'delimitation'], category: 'Landmark Amendments', status: 'Assented 12 Dec 2026',
+          title: 'Constitution (107th Amendment) Act, 2026 — 50% Seat Increase & Women\'s Reservation',
+          summary: 'Introduced 30 Nov 2026 as Bill No. 158 of 2026 (132nd Amendment Bill); passed Lok Sabha (363–166 on 1 Dec 2026) and Rajya Sabha (177–65 on 3 Dec 2026); ratified by 14 of 28 State Legislatures by 10 Dec 2026; received Presidential assent on 12 Dec 2026 alongside the Delimitation (Second) Act, 2026. Raises Lok Sabha cap to 815 (States) + 35 (UTs), State Assemblies to 650, adds J&K to Presidential electoral college, and activates 33% Women\'s Reservation immediately upon delimitation.',
+          tags: ['12 Dec 2026', 'Bill No. 158 of 2026', 'Women\'s Reservation', 'Art. 334A'],
+          citation: 'The Constitution (One Hundred and Seventh Amendment) Act, 2026 (12 Dec 2026)'
+        }
+      ],
+
+      criminal: [
+        {
+          id: 'crim-bns-overview', ref: 'BNS 2023', aliases: ['bns', 'ipc'], category: 'Bharatiya Nyaya Sanhita', status: '358 Sections · 1 Jul 2024',
+          title: 'Bharatiya Nyaya Sanhita, 2023 — Overview (Replaces IPC 1860)',
+          summary: 'Contains 358 sections across 20 chapters (replacing the 511-section Indian Penal Code, 1860). Received Presidential assent on 25 December 2023 and came into force on 1 July 2024. Consolidates overlapping offences, introduces community service as punishment, adds organised crime and terrorism, and removes colonial sedition in favour of sovereignty protection.',
+          tags: ['Effective 1 Jul 2024', '358 Sections', '20 Chapters'],
+          citation: 'Bharatiya Nyaya Sanhita, 2023 (Effective 1 July 2024)'
+        },
+        {
+          id: 'crim-bns-4', ref: 'BNS S.4', aliases: ['bns 4', 'community service'], category: 'Bharatiya Nyaya Sanhita', status: 'New Provision',
+          title: 'Section 4 BNS — Punishments Including Community Service',
+          summary: 'Introduces community service for the first time in India\'s substantive penal code as a formal punishment for specified petty offences alongside death, imprisonment for life, rigorous/simple imprisonment, forfeiture of property, and fine.',
+          tags: ['New in BNS', 'Community Service', 'Punishments'],
+          citation: 'Bharatiya Nyaya Sanhita, 2023, Section 4'
+        },
+        {
+          id: 'crim-bns-64', ref: 'BNS S.64–71', aliases: ['bns 64', 'ipc 375', 'ipc 376'], category: 'Bharatiya Nyaya Sanhita', status: 'Replaces IPC 375–376',
+          title: 'Sections 64–71 BNS — Sexual Offences Against Women',
+          summary: 'Consolidates and enhances penalties for sexual offences previously covered under Sections 375–376 of the Indian Penal Code, 1860, placing offences against women and children at the forefront of the penal code.',
+          tags: ['IPC 375–376 → BNS 64–71', 'Enhanced Penalties'],
+          citation: 'Bharatiya Nyaya Sanhita, 2023, Sections 64–71'
+        },
+        {
+          id: 'crim-bns-103', ref: 'BNS S.103', aliases: ['bns 103', 'ipc 302', '302', '103', 'murder'], category: 'Bharatiya Nyaya Sanhita', status: 'Replaces IPC 302',
+          title: 'Section 103 BNS — Punishment for Murder',
+          summary: 'Replaces the iconic Section 302 IPC. Prescribes punishment for murder (death or imprisonment for life, and fine), and separately addresses murder committed by a group of five or more persons acting in concert on specified discriminatory grounds.',
+          tags: ['IPC 302 → BNS 103', 'Murder'],
+          citation: 'Bharatiya Nyaya Sanhita, 2023, Section 103'
+        },
+        {
+          id: 'crim-bns-106', ref: 'BNS S.106(2)', aliases: ['bns 106', 'ipc 304a', '304a', 'hit and run'], category: 'Bharatiya Nyaya Sanhita', status: 'Replaces IPC 304A',
+          title: 'Section 106(2) BNS — Causing Death by Rash & Negligent Driving (Hit-and-Run)',
+          summary: 'Restructures Section 304A IPC; provides enhanced punishment up to 10 years\' imprisonment where a person causes death by rash and negligent driving and escapes without reporting the incident to a police officer or Magistrate soon after.',
+          tags: ['IPC 304A → BNS 106(2)', 'Up to 10 Years'],
+          citation: 'Bharatiya Nyaya Sanhita, 2023, Section 106(2)'
+        },
+        {
+          id: 'crim-bns-111', ref: 'BNS S.111', aliases: ['bns 111', 'organised crime'], category: 'Bharatiya Nyaya Sanhita', status: 'New Offence',
+          title: 'Section 111 BNS — Organised Crime',
+          summary: 'Newly codified substantive offence with no direct IPC equivalent, targeting continuing unlawful activity carried out by syndicates for direct or indirect material benefit (including kidnapping, extortion, land grabbing, contract killing, and economic offences).',
+          tags: ['New in BNS', 'Organised Crime'],
+          citation: 'Bharatiya Nyaya Sanhita, 2023, Section 111'
+        },
+        {
+          id: 'crim-bns-112', ref: 'BNS S.112', aliases: ['bns 112', 'petty organised crime'], category: 'Bharatiya Nyaya Sanhita', status: 'New Offence',
+          title: 'Section 112 BNS — Petty Organised Crime',
+          summary: 'Newly introduced provision addressing organised group thefts, snatching, cheating, unauthorised selling of tickets, and similar crimes committed by gangs causing general feelings of insecurity among citizens.',
+          tags: ['New in BNS', 'Petty Organised Crime'],
+          citation: 'Bharatiya Nyaya Sanhita, 2023, Section 112'
+        },
+        {
+          id: 'crim-bns-113', ref: 'BNS S.113', aliases: ['bns 113', 'terrorist act'], category: 'Bharatiya Nyaya Sanhita', status: 'New Offence',
+          title: 'Section 113 BNS — Terrorist Act',
+          summary: 'Incorporates terrorist acts directly into the general penal code for the first time (no direct IPC equivalent), covering acts done with intent to threaten the unity, integrity, sovereignty, security, or economic security of India.',
+          tags: ['New in BNS', 'Terrorist Act'],
+          citation: 'Bharatiya Nyaya Sanhita, 2023, Section 113'
+        },
+        {
+          id: 'crim-bns-152', ref: 'BNS S.152', aliases: ['bns 152', 'ipc 124a', '124a', 'sedition'], category: 'Bharatiya Nyaya Sanhita', status: 'Replaces IPC 124A',
+          title: 'Section 152 BNS — Acts Endangering Sovereignty, Unity and Integrity of India',
+          summary: 'Removes the colonial term "sedition" (Section 124A IPC) and defines punishable acts that purposefully or knowingly excite secession, armed rebellion, or subversive activities endangering the sovereignty, unity, and integrity of India.',
+          tags: ['IPC 124A → BNS 152', 'Sovereignty & Integrity'],
+          citation: 'Bharatiya Nyaya Sanhita, 2023, Section 152'
+        },
+        {
+          id: 'crim-bnss-overview', ref: 'BNSS 2023', aliases: ['bnss', 'crpc'], category: 'Bharatiya Nagarik Suraksha Sanhita', status: '531 Sections · 1 Jul 2024',
+          title: 'Bharatiya Nagarik Suraksha Sanhita, 2023 — Overview (Replaces CrPC 1973)',
+          summary: 'Contains 531 sections (replacing the 484-section Code of Criminal Procedure, 1973). Modernises criminal procedure with electronic summons, Zero FIR, mandatory forensics for offences punishable with 7+ years, CCTV search recording, fixed investigation/trial timelines, and trial in absentia of proclaimed offenders.',
+          tags: ['531 Sections', 'Mandatory Forensics (7+ yrs)', 'Effective 1 Jul 2024'],
+          citation: 'Bharatiya Nagarik Suraksha Sanhita, 2023'
+        },
+        {
+          id: 'crim-bnss-64', ref: 'BNSS S.64', aliases: ['bnss 64', 'electronic summons'], category: 'Bharatiya Nagarik Suraksha Sanhita', status: 'Digital Procedure',
+          title: 'Section 64 BNSS — Electronic Service of Summons',
+          summary: 'Authorises courts and police to issue and serve summons in electronic form bearing the image of the seal of the Court or digital signature, reducing procedural delays.',
+          tags: ['Electronic Summons', 'Digital Courts'],
+          citation: 'Bharatiya Nagarik Suraksha Sanhita, 2023, Section 64'
+        },
+        {
+          id: 'crim-bnss-84', ref: 'BNSS S.84', aliases: ['bnss 84', 'absconding'], category: 'Bharatiya Nagarik Suraksha Sanhita', status: 'Proclaimed Offender',
+          title: 'Section 84 BNSS — Proclamation & Property Attachment for Absconding Accused',
+          summary: 'Strengthens provisions for declaring an absconding accused a proclaimed offender and attaching property to compel appearance before the court.',
+          tags: ['Proclaimed Offender', 'Attachment'],
+          citation: 'Bharatiya Nagarik Suraksha Sanhita, 2023, Section 84'
+        },
+        {
+          id: 'crim-bnss-173', ref: 'BNSS S.173', aliases: ['bnss 173', 'zero fir', 'fir', 'crpc 154'], category: 'Bharatiya Nagarik Suraksha Sanhita', status: 'Zero FIR & Victim Copy',
+          title: 'Section 173 & 173(4) BNSS — Zero FIR, e-FIR & Victim\'s Right to Copy',
+          summary: 'Statutorily codifies Zero FIR (filing cognizable offence information at any police station regardless of territorial jurisdiction) and electronic reporting, and secures the victim\'s right to receive a copy of the FIR under Section 173(4).',
+          tags: ['Zero FIR', 'Victim Rights', 'Lalita Kumari 2013'],
+          citation: 'Bharatiya Nagarik Suraksha Sanhita, 2023, Section 173'
+        },
+        {
+          id: 'crim-bnss-185', ref: 'BNSS S.185', aliases: ['bnss 185', 'cctv'], category: 'Bharatiya Nagarik Suraksha Sanhita', status: 'Audio-Video Mandate',
+          title: 'Section 185 BNSS — Mandatory Audio-Video / CCTV Recording of Searches',
+          summary: 'Mandates audio-video electronic recording of searches of premises conducted by police officers to safeguard evidentiary integrity and prevent allegations of planted evidence.',
+          tags: ['CCTV / Audio-Video', 'Search Safeguard'],
+          citation: 'Bharatiya Nagarik Suraksha Sanhita, 2023, Section 185'
+        },
+        {
+          id: 'crim-bnss-193', ref: 'BNSS S.193', aliases: ['bnss 193', 'investigation timeline'], category: 'Bharatiya Nagarik Suraksha Sanhita', status: '90-Day Timeline',
+          title: 'Section 193 BNSS — Police Report & 90-Day Investigation Progress',
+          summary: 'Requires timely completion of police investigations and mandates updating the informant or victim on investigation progress within 90 days (including via electronic communication).',
+          tags: ['90-Day Timeline', 'Victim Updates'],
+          citation: 'Bharatiya Nagarik Suraksha Sanhita, 2023, Section 193'
+        },
+        {
+          id: 'crim-bnss-482', ref: 'BNSS S.482–483', aliases: ['bnss 482', 'bnss 483', 'crpc 438', 'crpc 439', '438', '482', 'bail'], category: 'Bharatiya Nagarik Suraksha Sanhita', status: 'Replaces CrPC 438–439',
+          title: 'Sections 482 & 483 BNSS — Anticipatory Bail & Regular Bail Powers',
+          summary: 'Section 482 BNSS replaces Section 438 CrPC for Anticipatory Bail (direction for grant of bail to person apprehending arrest), and Section 483 BNSS replaces Section 439 CrPC for special powers of High Court or Court of Session regarding Regular Bail.',
+          tags: ['CrPC 438 → BNSS 482', 'CrPC 439 → BNSS 483', 'Bail'],
+          citation: 'Bharatiya Nagarik Suraksha Sanhita, 2023, Sections 482–483'
+        },
+        {
+          id: 'crim-bsa-overview', ref: 'BSA 2023', aliases: ['bsa', 'iea', 'evidence'], category: 'Bharatiya Sakshya Adhiniyam', status: 'Act 47 of 2023 · 170 Sections',
+          title: 'Bharatiya Sakshya Adhiniyam, 2023 — Overview (Replaces IEA 1872)',
+          summary: 'Act No. 47 of 2023, containing 170 sections across 12 chapters and 4 parts (replacing the 167-section Indian Evidence Act, 1872). Applies to all judicial proceedings in or before any court except arbitrators; modernises electronic and digital records as primary evidence.',
+          tags: ['Act No. 47 of 2023', '170 Sections', '12 Chapters, 4 Parts'],
+          citation: 'Bharatiya Sakshya Adhiniyam, 2023 (Act No. 47 of 2023)'
+        },
+        {
+          id: 'crim-bsa-63', ref: 'BSA S.63', aliases: ['bsa 63', '63', 'iea 65b', '65b', 'electronic evidence'], category: 'Bharatiya Sakshya Adhiniyam', status: 'Electronic Records',
+          title: 'Section 63 BSA — Admissibility of Electronic & Digital Records',
+          summary: 'Reforms the Section 65B IEA regime by treating electronic and digital records as primary evidence and establishing a structured Section 63 certificate workflow for admissibility of electronic outputs in judicial proceedings.',
+          tags: ['IEA 65B → BSA 63', 'Primary Evidence', 'Digital Certificate'],
+          citation: 'Bharatiya Sakshya Adhiniyam, 2023, Section 63'
+        },
+        {
+          id: 'crim-bsa-104', ref: 'BSA S.104 & S.138', aliases: ['bsa 104', 'bsa 138', 'bsa 24', 'iea 101'], category: 'Bharatiya Sakshya Adhiniyam', status: 'Replaces IEA 101',
+          title: 'Sections 24, 104 & 138 BSA — Joint Trial, Burden of Proof & Accomplice Corroboration',
+          summary: 'Section 104 BSA carries forward the general rule on Burden of Proof (formerly Section 101 IEA); Section 24 addresses joint trials including absconding co-accused; Section 138 reframes accomplice testimony and corroboration standards.',
+          tags: ['IEA 101 → BSA 104', 'S.24 Joint Trial', 'S.138 Accomplice'],
+          citation: 'Bharatiya Sakshya Adhiniyam, 2023, Sections 24, 104, 138'
+        }
+      ],
+
+      civil: [
+        {
+          id: 'civ-ica-overview', ref: 'ICA 1872', aliases: ['ica', 'contract act', 'act 9 of 1872'], category: 'Indian Contract Act, 1872', status: 'Act No. 9 of 1872',
+          title: 'The Indian Contract Act, 1872 — Framework & Commencement',
+          summary: 'Enacted on 25 April 1872 and brought into force on 1 September 1872 (Act No. 9 of 1872), extending to the whole of India. Defines and amends foundational rules governing proposals, acceptance, consideration, free consent, void agreements, contingent contracts, performance, breach, indemnity, guarantee, bailment, pledge, and agency.',
+          tags: ['Act No. 9 of 1872', 'In force 1 Sep 1872'],
+          citation: 'The Indian Contract Act, 1872 (Act No. 9 of 1872)'
+        },
+        {
+          id: 'civ-ica-19a-28', ref: 'ICA S.19A–28', aliases: ['ica 24', 'ica 25', 'ica 27', 'ica 28', 'void agreements'], category: 'Indian Contract Act, 1872', status: 'Consent & Void Agreements',
+          title: 'Sections 19A & 24–28 ICA — Undue Influence, Consideration & Restraint Clauses',
+          summary: 'S.19A empowers courts to set aside contracts induced by undue influence; S.20 voids agreements under mutual mistake of fact; S.24–25 invalidate unlawful consideration/agreements without consideration (with statutory exceptions); S.26–28 void agreements in restraint of marriage, trade (saving goodwill), and legal proceedings (saving arbitration).',
+          tags: ['S.19A Undue Influence', 'S.25 Consideration', 'S.27 Restraint of Trade'],
+          citation: 'The Indian Contract Act, 1872, Sections 19A, 20, 24–28'
+        },
+        {
+          id: 'civ-ica-56', ref: 'ICA S.55–56', aliases: ['ica 56', 'frustration', 'impossibility'], category: 'Indian Contract Act, 1872', status: 'Doctrine of Frustration',
+          title: 'Sections 55 & 56 ICA — Time as Essence & Doctrine of Frustration',
+          summary: 'S.55 governs failure to perform at a fixed time when time is essential; S.56 renders agreements to do impossible acts void and discharges contracts that subsequently become impossible or unlawful (Doctrine of Frustration), alongside S.62 (novation, rescission, alteration) and S.65 (restitution under void contracts).',
+          tags: ['S.56 Impossibility', 'S.62 Novation', 'S.65 Restitution'],
+          citation: 'The Indian Contract Act, 1872, Sections 55–56, 62, 65'
+        },
+        {
+          id: 'civ-ica-73', ref: 'ICA S.73–75', aliases: ['ica 73', 'ica 74', 'damages', 'breach'], category: 'Indian Contract Act, 1872', status: 'Breach & Damages',
+          title: 'Sections 73–75 ICA — Compensation for Breach & Liquidated Damages',
+          summary: 'Chapter VI: S.73 awards compensation for loss or damage naturally arising from breach of contract (excluding remote/indirect loss); S.74 governs reasonable compensation where a penalty or liquidated sum is stipulated; S.75 entitles a party rightfully rescinding a contract to compensation.',
+          tags: ['S.73 Damages', 'S.74 Penalty', 'S.70–72 Quasi-Contracts'],
+          citation: 'The Indian Contract Act, 1872, Chapter VI, Sections 73–75'
+        },
+        {
+          id: 'civ-ica-130-205', ref: 'ICA S.130–205', aliases: ['ica 133', 'ica 201', 'surety', 'agency'], category: 'Indian Contract Act, 1872', status: 'Guarantee, Pledge & Agency',
+          title: 'Sections 130–205 ICA — Guarantee, Pledge & Termination of Agency',
+          summary: 'S.130–138 cover continuing guarantees and discharge of surety by variance (S.133) or compounding (S.135); S.174–175 govern pawnee\'s right of retention and extraordinary expenses; S.197–205 govern ratification and termination of agency (including agency coupled with interest under S.202).',
+          tags: ['Surety S.133', 'Pledge S.174', 'Agency S.201–205'],
+          citation: 'The Indian Contract Act, 1872, Sections 130–205'
+        },
+        {
+          id: 'civ-cpc-overview', ref: 'CPC 1908', aliases: ['cpc', 'civil procedure', 'act 5 of 1908'], category: 'Code of Civil Procedure, 1908', status: 'Act No. 5 of 1908 · 171 Sections',
+          title: 'The Code of Civil Procedure, 1908 — Architecture (11 Parts, 171 Sections)',
+          summary: 'Act No. 5 of 1908 consolidating the procedure of Courts of Civil Judicature across 171 sections in 11 Parts (plus Orders in the First Schedule). Governs jurisdiction, institution of suits (S.15–26), summons (S.27–28), interest (S.34), execution of decrees (S.39–65), appeals (S.96), and inherent powers.',
+          tags: ['Act No. 5 of 1908', '171 Sections', '11 Parts'],
+          citation: 'The Code of Civil Procedure, 1908 (Act No. 5 of 1908)'
+        },
+        {
+          id: 'civ-cpc-15-25', ref: 'CPC S.15–25', aliases: ['cpc 20', 'cpc 24', 'cpc 25', 'jurisdiction'], category: 'Code of Civil Procedure, 1908', status: 'Jurisdiction & Transfer',
+          title: 'Sections 15–25 CPC — Place of Suing & Power to Transfer Suits',
+          summary: 'S.15 mandates instituting suits in the lowest competent court; S.16–20 specify territorial jurisdiction for immovable property, wrongs, and where defendants reside or cause of action arises; S.24 empowers High Courts/District Courts and S.25 empowers the Supreme Court to transfer suits.',
+          tags: ['S.20 Cause of Action', 'S.24–25 Transfer', 'S.14 Foreign Judgments'],
+          citation: 'The Code of Civil Procedure, 1908, Sections 15–25'
+        },
+        {
+          id: 'civ-cpc-89-151', ref: 'CPC S.89, 148A, 151', aliases: ['cpc 89', 'cpc 148a', 'cpc 151', 'adr', 'caveat'], category: 'Code of Civil Procedure, 1908', status: 'ADR, Caveat & Inherent Power',
+          title: 'Sections 89, 148A & 151 CPC — Outside-Court Settlement, Caveat & Inherent Powers',
+          summary: 'S.89 promotes Alternative Dispute Resolution (arbitration, conciliation, judicial settlement, mediation); S.148A grants the right to lodge a caveat; S.151 preserves the inherent powers of civil courts to make orders necessary for the ends of justice or to prevent abuse of court process.',
+          tags: ['S.89 ADR', 'S.148A Caveat', 'S.151 Inherent Powers'],
+          citation: 'The Code of Civil Procedure, 1908, Sections 89, 148A, 151'
+        },
+        {
+          id: 'civ-tpa-overview', ref: 'TPA 1882', aliases: ['tpa', 'transfer of property', 'act 4 of 1882'], category: 'Transfer of Property Act, 1882', status: 'Act No. 4 of 1882',
+          title: 'The Transfer of Property Act, 1882 — Core Rules (In Force 1 July 1882)',
+          summary: 'Act No. 4 of 1882 governing inter vivos transfers of property. Key sections include S.3 (notice of title by actual possession), S.13–14 (transfer for benefit of unborn person & rule against perpetuity), S.52 (lis pendens), S.58 (mortgages), and S.100 (charges).',
+          tags: ['Act No. 4 of 1882', 'S.13 Unborn Person', 'S.52 Lis Pendens', 'S.58 Mortgage'],
+          citation: 'The Transfer of Property Act, 1882 (Act No. 4 of 1882)'
+        },
+        {
+          id: 'civ-hma-1955', ref: 'HMA 1955', aliases: ['hma', 'hindu marriage', 'act 25 of 1955'], category: 'Personal & Family Law', status: 'Act No. 25 of 1955',
+          title: 'The Hindu Marriage Act, 1955 — Codified Matrimonial Law',
+          summary: 'Act No. 25 of 1955 codifying conditions for valid Hindu marriage, restitution of conjugal rights, judicial separation, divorce, maintenance, and court jurisdiction under Section 19 (including jurisdiction where the wife resides on presentation of the petition).',
+          tags: ['Act No. 25 of 1955', 'S.19 Jurisdiction', 'Family Law'],
+          citation: 'The Hindu Marriage Act, 1955 (Act No. 25 of 1955)'
+        },
+        {
+          id: 'civ-companies-2013', ref: 'Companies Act 2013', aliases: ['companies act', '2013', 'corporate'], category: 'Corporate Law', status: 'Revamped Corporate Code',
+          title: 'The Companies Act, 2013 — Corporate Governance & Board Accountability',
+          summary: 'Completely revamped the erstwhile Companies Act, 1956 to strengthen corporate governance, board accountability, director duties, related-party transaction disclosures, video-conferencing board meetings, electronic notices, and statutory filings.',
+          tags: ['Corporate Governance', 'Board Disclosures', 'CSR & Compliance'],
+          citation: 'The Companies Act, 2013'
+        },
+        {
+          id: 'civ-cpa-2019', ref: 'CPA 2019', aliases: ['consumer', 'cpa 2019', 'ccpa'], category: 'Consumer Protection', status: 'E-Commerce & CCPA',
+          title: 'The Consumer Protection Act, 2019 — CCPA, E-Commerce & Unfair Trade Practices',
+          summary: 'Establishes the Central Consumer Protection Authority (CCPA) and three-tier Consumer Commissions; brings e-commerce platforms under statutory ambit and empowers action against false or misleading advertisements, endorsers, and deceptive dark-pattern/AI-driven unfair trade practices.',
+          tags: ['CCPA', 'E-Commerce', 'Misleading Ads'],
+          citation: 'The Consumer Protection Act, 2019'
+        },
+        {
+          id: 'civ-nia-1881', ref: 'NI Act 1881', aliases: ['ni act', 'negotiable instruments', 'cheque'], category: 'Commercial Law', status: 'Banking & Instruments',
+          title: 'The Negotiable Instruments Act, 1881 — Promissory Notes, Bills & Cheques',
+          summary: 'Governs promissory notes, bills of exchange, cheques, statutory interest rules (S.79), and commercial negotiability across India\'s banking and trade ecosystem.',
+          tags: ['Commercial Law', 'Banking', 'S.79'],
+          citation: 'The Negotiable Instruments Act, 1881'
+        },
+        {
+          id: 'civ-reg-1908', ref: 'Reg. Act 1908', aliases: ['registration act', 'act 16 of 1908'], category: 'Property & Deeds', status: 'Act No. 16 of 1908',
+          title: 'The Registration Act, 1908 — Compulsory Registration of Instruments',
+          summary: 'Act No. 16 of 1908 consolidating the law relating to registration of documents affecting immovable property, mortgages, and public notice of title deeds.',
+          tags: ['Act No. 16 of 1908', 'Title Deeds'],
+          citation: 'The Registration Act, 1908 (Act No. 16 of 1908)'
+        }
+      ],
+
+      governance: [
+        {
+          id: 'gov-rti-2005', ref: 'RTI Act 2005', aliases: ['rti', '2005', 'information'], category: 'Transparency & Governance', status: 'Citizen Empowerment',
+          title: 'The Right to Information Act, 2005 — Access to Public Records',
+          summary: 'Empowers citizens to seek information held by public authorities through Public Information Officers (PIOs), overseen by Central and State Information Commissions, subject to statutory exemptions and appellate timelines.',
+          tags: ['CIC & SICs', 'PIOs', 'Public Accountability'],
+          citation: 'The Right to Information Act, 2005'
+        },
+        {
+          id: 'gov-it-2000', ref: 'IT Act 2000', aliases: ['it act', '2000', 'act 21 of 2000', 'cyber'], category: 'Cyber & Technology Law', status: 'Act No. 21 of 2000 · 94 Sections',
+          title: 'The Information Technology Act, 2000 — Legal Recognition of Electronic Records',
+          summary: 'Act No. 21 of 2000 (94 sections) forming the backbone of India\'s digital regulatory framework. Recognises electronic records (S.4), penalises unauthorised computer access/damage (S.43), establishes CERT-In (S.70B), and defines intermediary safe harbour obligations (S.79).',
+          tags: ['Act No. 21 of 2000', '94 Sections', 'S.70B CERT-In', 'S.79 Intermediaries'],
+          citation: 'The Information Technology Act, 2000 (Act No. 21 of 2000)'
+        },
+        {
+          id: 'gov-it-cyber', ref: 'IT Act S.66C–67B', aliases: ['66c', '66d', '66e', '66f', '67', 'deepfake'], category: 'Cyber & Technology Law', status: 'Cyber Offences',
+          title: 'Sections 66C, 66D, 66E, 66F & 67–67B IT Act — Identity Theft, Deepfakes & Cyber Terrorism',
+          summary: 'S.66C punishes identity theft (up to 3 yrs / ₹1 lakh); S.66D punishes cheating by personation via computer resource including deepfakes/voice cloning (up to 3 yrs / ₹1 lakh); S.66E punishes privacy violation (up to 3 yrs / ₹2 lakh); S.66F punishes cyber terrorism (life imprisonment); S.67/67A/67B address obscene, sexually explicit, and child-exploitative electronic material.',
+          tags: ['S.66C Identity Theft', 'S.66D Personation', 'S.66F Cyber Terrorism'],
+          citation: 'Information Technology Act, 2000, Sections 66C–66F, 67–67B'
+        },
+        {
+          id: 'gov-dpdp-2023', ref: 'DPDP Act 2023', aliases: ['dpdp', 'data protection', 'privacy'], category: 'Digital Privacy', status: 'Phased Commencement (Rules 2025)',
+          title: 'The Digital Personal Data Protection Act, 2023 & DPDP Rules, 2025',
+          summary: 'Establishes India\'s statutory framework for processing digital personal data, recognising Data Principal rights and Data Fiduciary obligations under the Data Protection Board framework. Undergoing phased commencement under the November 2025 Gazette notification and DPDP Rules, 2025.',
+          tags: ['Data Protection Board', 'DPDP Rules 2025', 'MeitY'],
+          citation: 'The Digital Personal Data Protection Act, 2023 & DPDP Rules, 2025'
+        },
+        {
+          id: 'gov-posh-2013', ref: 'POSH Act 2013', aliases: ['posh', 'act 14 of 2013', 'workplace'], category: 'Women\'s Rights & Safety', status: 'Act No. 14 of 2013',
+          title: 'Sexual Harassment of Women at Workplace (POSH) Act, 2013',
+          summary: 'Act No. 14 of 2013 codifying the Supreme Court\'s landmark Vishaka Guidelines (1997) into statutory law, mandating Internal Committees, employer duties, and redressal mechanisms to protect women\'s right to work with dignity.',
+          tags: ['Act No. 14 of 2013', 'Vishaka 1997', 'Workplace Dignity'],
+          citation: 'Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013'
+        },
+        {
+          id: 'gov-labour-2025', ref: 'Four Labour Codes', aliases: ['labour', 'labor', '21 nov 2025', 'codes'], category: 'Employment & Labour Law', status: 'In Force · 21 Nov 2025',
+          title: 'The Four Labour Codes — Unified Employment & Social Security Regime',
+          summary: 'India\'s consolidated four central Labour Codes (Wages, Industrial Relations, Social Security, and Occupational Safety, Health & Working Conditions) took effect on 21 November 2025, streamlining central labour legislation with transitional continuation of consistent existing rules.',
+          tags: ['Effective 21 Nov 2025', 'Social Security', 'Industrial Relations'],
+          citation: 'Central Labour Codes Framework (Effective 21 November 2025)'
+        },
+        {
+          id: 'gov-pmla-2002', ref: 'PMLA 2002', aliases: ['pmla', 'money laundering'], category: 'Financial Crime', status: 'Anti-Money Laundering',
+          title: 'The Prevention of Money-Laundering Act, 2002 (PMLA)',
+          summary: 'Addresses money-laundering offences and provides statutory powers for provisional attachment, adjudication, and confiscation of proceeds of crime.',
+          tags: ['Financial Crime', 'Attachment & Confiscation'],
+          citation: 'The Prevention of Money-Laundering Act, 2002'
+        },
+        {
+          id: 'gov-rte-2009', ref: 'RTE Act 2009', aliases: ['rte', 'education', '2009'], category: 'Social Rights', status: 'Elementary Education',
+          title: 'The Right of Children to Free and Compulsory Education Act, 2009',
+          summary: 'Operationalises the constitutional guarantee of free and compulsory elementary education for children, setting school norms and State responsibilities.',
+          tags: ['Right to Education', 'Social Protection'],
+          citation: 'The Right of Children to Free and Compulsory Education Act, 2009'
+        },
+        {
+          id: 'gov-rpa-1951', ref: 'RPA · S.29C', aliases: ['rpa', 'representation of people', '29c'], category: 'Electoral Law', status: 'Electoral Transparency',
+          title: 'Representation of the People Act — Political Funding Disclosure (S.29C)',
+          summary: 'Governs election conduct and mandatory disclosure of voluntary political contributions under Section 29C. Amendments introduced via the Finance Act 2017 to exempt Electoral Bonds from disclosure were struck down in ADR v. Union of India (15 Feb 2024).',
+          tags: ['S.29C Disclosure', 'Electoral Bonds 2024'],
+          citation: 'Representation of the People Act, 1951, Section 29C'
+        },
+        {
+          id: 'gov-citizenship-6a', ref: 'Citizenship Act S.6A', aliases: ['6a', 'citizenship', 'assam'], category: 'Citizenship Law', status: 'Upheld Oct 2024',
+          title: 'The Citizenship Act, 1955 — Section 6A (Assam Accord Provision)',
+          summary: 'Special citizenship provision enacted following the Assam Accord for specified entrants into Assam. Upheld as constitutionally valid by a 5-judge Constitution Bench (4:1 majority) on 17 October 2024.',
+          tags: ['Section 6A', 'Upheld 4:1 (2024)'],
+          citation: 'The Citizenship Act, 1955, Section 6A'
+        },
+        {
+          id: 'gov-mmdr-1957', ref: 'MMDR Act 1957', aliases: ['mmdr', 'mines', 'royalty'], category: 'Natural Resources & Tax', status: '9-Judge Ruling 2024',
+          title: 'Mines and Minerals (Development and Regulation) Act, 1957 — Royalty',
+          summary: 'Governs mineral concessions and royalties. In Mineral Area Development Authority v. SAIL (25 July 2024), a 9-judge bench (8:1) ruled that mineral "royalty" under the MMDR Act is a contractual payment, not a tax, affirming States\' legislative competence to tax mineral rights.',
+          tags: ['MADA v. SAIL 2024', '9-Judge Bench (8:1)'],
+          citation: 'Mines and Minerals (Development and Regulation) Act, 1957'
+        },
+        {
+          id: 'gov-delim-2026', ref: 'Delimitation Act 2026', aliases: ['delimitation 2026', '2026'], category: 'Electoral Law', status: 'Assented 12 Dec 2026',
+          title: 'The Delimitation (Second) Act, 2026 & UT Laws (Amendment) Second Act, 2026',
+          summary: 'Companion Acts passed alongside the 107th Constitutional Amendment (assented 12 December 2026) establishing a Delimitation Commission to redraw constituencies for the 50% seat expansion and immediate 33% Women\'s Reservation in Parliament, State Assemblies, and UT Assemblies of Delhi, Puducherry, and Jammu & Kashmir.',
+          tags: ['12 Dec 2026', 'Delimitation Commission', 'Women\'s Reservation'],
+          citation: 'The Delimitation (Second) Act, 2026 (12 Dec 2026)'
+        }
+      ],
+
+      judgments_classic: [
+        {
+          id: 'jc-gopalan', ref: '1950 · Gopalan', aliases: ['gopalan', '1950'], category: 'Personal Liberty', status: 'Overruled by Maneka Gandhi (1978)',
+          title: 'A.K. Gopalan v. State of Madras (1950)',
+          summary: 'First major Supreme Court ruling on Fundamental Rights. Interpreted "procedure established by law" under Article 21 narrowly and treated each Fundamental Right in its own watertight compartment. Later overturned by Maneka Gandhi (1978).',
+          tags: ['Article 21', 'Preventive Detention', 'Overruled 1978'],
+          citation: 'A.K. Gopalan v. State of Madras (1950) — Art. 21'
+        },
+        {
+          id: 'jc-romesh', ref: '1950 · Romesh Thappar', aliases: ['romesh thappar'], category: 'Free Speech', status: 'Foundational',
+          title: 'Romesh Thappar v. State of Madras (1950)',
+          summary: 'Held that freedom of speech and expression under Article 19(1)(a) includes freedom of propagation and circulation of ideas, laying the cornerstone of press freedom in independent India.',
+          tags: ['Article 19(1)(a)', 'Press Freedom'],
+          citation: 'Romesh Thappar v. State of Madras (1950) — Art. 19(1)(a)'
+        },
+        {
+          id: 'jc-berubari', ref: '1960 · Berubari', aliases: ['berubari', '1960'], category: 'Preamble', status: 'Advisory (Art. 143) · Overruled',
+          title: 'In Re: Berubari Union (1960)',
+          summary: 'Advisory opinion under Article 143 holding that while the Preamble is a key to open the minds of the makers, it was NOT part of the Constitution. Later overruled by Kesavananda Bharati (1973).',
+          tags: ['Preamble', 'Art. 143', 'Overruled 1973'],
+          citation: 'In Re: Berubari Union (1960) — Advisory Opinion'
+        },
+        {
+          id: 'jc-golaknath', ref: '1967 · Golaknath', aliases: ['golaknath', '1967'], category: 'Amending Power', status: '11-Judge Bench · Overruled',
+          title: 'I.C. Golaknath v. State of Punjab (1967)',
+          summary: 'An 11-judge bench ruled that Parliament cannot amend or abridge Fundamental Rights under Article 368. Subsequently overruled by the 13-judge bench in Kesavananda Bharati (1973), which replaced absolute prohibition with the Basic Structure Doctrine.',
+          tags: ['11-Judge Bench', 'Arts. 13 & 368', 'Overruled 1973'],
+          citation: 'Golaknath v. State of Punjab (1967) — 11-Judge Bench'
+        },
+        {
+          id: 'jc-kesavananda', ref: '1973 · Kesavananda', aliases: ['kesavananda', '1973', 'basic structure'], category: 'Basic Structure', status: '13-Judge Bench (7:6) · Good Law',
+          title: 'Kesavananda Bharati v. State of Kerala (1973)',
+          summary: 'The largest bench in Supreme Court history (13 judges, 68-day hearing, 7:6 majority) propounded the Basic Structure Doctrine: Parliament may amend any part of the Constitution including Fundamental Rights under Article 368, but cannot alter or destroy its essential identity (supremacy, federalism, secularism, judicial review). Also affirmed the Preamble is part of the Constitution.',
+          tags: ['13-Judge Bench (7:6)', 'Basic Structure', 'Art. 368', '24 April 1973'],
+          citation: 'Kesavananda Bharati v. State of Kerala (1973) — 13-Judge Bench (7:6)'
+        },
+        {
+          id: 'jc-rajnarain', ref: '1975 · Raj Narain', aliases: ['raj narain', 'indira gandhi', '1975'], category: 'Basic Structure', status: 'Basic Structure Applied',
+          title: 'Indira Nehru Gandhi v. Raj Narain (1975)',
+          summary: 'Applied the Basic Structure Doctrine for the first time to strike down Clause (4) of Article 329A (39th Amendment), holding that the election of the Prime Minister cannot be placed beyond judicial review and free and fair elections are part of the Basic Structure.',
+          tags: ['Arts. 329A & 368', 'Judicial Review', 'Free Elections'],
+          citation: 'Indira Gandhi v. Raj Narain (1975) — Arts. 329A, 368'
+        },
+        {
+          id: 'jc-adm', ref: '1976 · ADM Jabalpur', aliases: ['adm jabalpur', '1976', 'habeas corpus'], category: 'Emergency & Liberty', status: '5-Judge (4:1) · Overruled 2017',
+          title: 'ADM Jabalpur v. Shivkant Shukla (1976)',
+          summary: 'Held 4:1 during the Emergency that habeas corpus petitions under Articles 21 and 226 could be suspended. Formally and explicitly overruled by the 9-judge bench in Justice K.S. Puttaswamy v. Union of India (2017).',
+          tags: ['5-Judge (4:1)', 'Arts. 21 & 226', 'Overruled by Puttaswamy 2017'],
+          citation: 'ADM Jabalpur v. Shivkant Shukla (1976) — Overruled 2017'
+        },
+        {
+          id: 'jc-maneka', ref: '1978 · Maneka Gandhi', aliases: ['maneka', '1978', 'golden triangle'], category: 'Personal Liberty', status: '7-Judge Bench · Good Law',
+          title: 'Maneka Gandhi v. Union of India (1978)',
+          summary: 'A 7-judge bench overturned A.K. Gopalan (1950), holding that "procedure established by law" under Article 21 must be "fair, just, and reasonable" (substantive due process). Linked Articles 14, 19, and 21 into the "Golden Triangle", unlocking rights to travel abroad, dignity, livelihood, health, and privacy.',
+          tags: ['7-Judge Bench', 'Golden Triangle (14, 19, 21)', 'Due Process'],
+          citation: 'Maneka Gandhi v. Union of India (1978) — 7-Judge Bench'
+        },
+        {
+          id: 'jc-nandini', ref: '1978 · Nandini Satpathy', aliases: ['nandini satpathy'], category: 'Criminal Justice', status: 'Good Law',
+          title: 'Nandini Satpathy v. P.L. Dani (1978)',
+          summary: 'Protected individuals against compelled self-incriminatory responses during police interrogation, affirming the constitutional right to silence and counsel at the investigative stage.',
+          tags: ['Self-Incrimination', 'Police Interrogation'],
+          citation: 'Nandini Satpathy v. P.L. Dani (1978)'
+        },
+        {
+          id: 'jc-minerva', ref: '1980 · Minerva Mills', aliases: ['minerva mills', '1980'], category: 'Basic Structure', status: '5-Judge Bench · Good Law',
+          title: 'Minerva Mills v. Union of India (1980)',
+          summary: 'A 5-judge bench struck down Sections 4 and 55 of the 42nd Amendment Act (1976), holding that limited amending power, judicial review, and the harmony and balance between Fundamental Rights and Directive Principles (DPSP) are integral parts of the Basic Structure.',
+          tags: ['5-Judge Bench', 'Arts. 14, 19, 31C, 368', 'FR–DPSP Harmony'],
+          citation: 'Minerva Mills v. Union of India (1980) — 5-Judge Bench'
+        },
+        {
+          id: 'jc-waman', ref: '1981 · Waman Rao', aliases: ['waman rao', '1981'], category: 'Ninth Schedule', status: 'Good Law',
+          title: 'Waman Rao v. Union of India (1981)',
+          summary: 'Clarified the prospective cut-off for Ninth Schedule immunity: laws and constitutional amendments added to the Ninth Schedule after 24 April 1973 (the date of Kesavananda Bharati) are open to judicial review on Basic Structure grounds.',
+          tags: ['Art. 31B', 'Ninth Schedule', '24 April 1973 Cut-off'],
+          citation: 'Waman Rao v. Union of India (1981) — Art. 31B'
+        },
+        {
+          id: 'jc-francis', ref: '1981 · Francis Coralie', aliases: ['francis coralie', 'dignity'], category: 'Personal Liberty', status: 'Good Law',
+          title: 'Francis Coralie Mullin v. Administrator, UT of Delhi (1981)',
+          summary: 'Held that the right to life under Article 21 is not mere animal existence, but includes the right to live with human dignity and all that goes along with it.',
+          tags: ['Article 21', 'Right to Dignity'],
+          citation: 'Francis Coralie Mullin (1981) — Art. 21'
+        },
+        {
+          id: 'jc-olga', ref: '1985 · Olga Tellis', aliases: ['olga tellis', '1985', 'livelihood'], category: 'Socio-Economic Rights', status: 'Good Law',
+          title: 'Olga Tellis v. Bombay Municipal Corporation (1985)',
+          summary: 'Recognised the Right to Livelihood as an integral facet of the Right to Life under Article 21: pavement dwellers cannot be evicted without prior notice and a fair opportunity to be heard, though no one has a right to encroach on public land.',
+          tags: ['Article 21', 'Right to Livelihood', 'Fair Hearing'],
+          citation: 'Olga Tellis v. Bombay Municipal Corporation (1985)'
+        },
+        {
+          id: 'jc-indrasawhney', ref: '1992 · Indra Sawhney', aliases: ['indra sawhney', 'mandal', '1992'], category: 'Equality & Reservations', status: '9-Judge Bench (6:3) · Good Law',
+          title: 'Indra Sawhney v. Union of India — Mandal Commission Case (1992)',
+          summary: 'A 9-judge bench (6:3) upheld 27% OBC reservation under Article 16(4), established a 50% ceiling on ordinary reservations, mandated exclusion of the "creamy layer" from OBC quotas, struck down the 10% economic-only quota of that time, and held no reservation in promotions (later addressed for SC/ST via Art. 16(4A)).',
+          tags: ['9-Judge Bench (6:3)', '50% Cap', 'Creamy Layer', 'Arts. 15(4), 16(4)'],
+          citation: 'Indra Sawhney v. Union of India (1992) — 9-Judge Bench (6:3)'
+        },
+        {
+          id: 'jc-bommai', ref: '1994 · S.R. Bommai', aliases: ['bommai', '1994', '356', 'secularism'], category: 'Federalism & Secularism', status: '9-Judge Bench · Good Law',
+          title: 'S.R. Bommai v. Union of India (1994)',
+          summary: 'A 9-judge bench held that President\'s Rule under Article 356 is subject to judicial review (courts can restore a mala fide dismissed government), legislative majority must be tested on the floor of the House rather than in the Governor\'s office, and Secularism is a Basic Feature of the Constitution.',
+          tags: ['9-Judge Bench', 'Art. 356', 'Floor Test', 'Secularism'],
+          citation: 'S.R. Bommai v. Union of India (1994) — 9-Judge Bench'
+        },
+        {
+          id: 'jc-vishaka', ref: '1997 · Vishaka', aliases: ['vishaka', '1997', 'posh'], category: 'Gender Justice', status: 'Codified in POSH Act 2013',
+          title: 'Vishaka v. State of Rajasthan (1997)',
+          summary: 'Held that workplace sexual harassment violates Articles 14, 15, 19(1)(g), and 21. Exercising powers under Articles 32 and 141 in the legislative vacuum, the Court laid down the binding Vishaka Guidelines (employer duty & woman-headed Complaints Committee), later enacted as the POSH Act, 2013.',
+          tags: ['Arts. 14, 15, 19(1)(g), 21', 'Vishaka Guidelines', 'POSH Act 2013'],
+          citation: 'Vishaka v. State of Rajasthan [1997] 3 Suppl. SCR 404 · (1997) 6 SCC 241'
+        },
+        {
+          id: 'jc-dkbasu', ref: '1997 · D.K. Basu', aliases: ['dk basu', 'd.k. basu', 'custodial'], category: 'Criminal Justice', status: 'Good Law',
+          title: 'D.K. Basu v. State of West Bengal (1997)',
+          summary: 'Laid down binding arrest and detention safeguards to prevent custodial torture and abuse, protecting the constitutional dignity and procedural rights of arrested persons across India.',
+          tags: ['Custodial Safeguards', 'Arrest Rights', 'Art. 21'],
+          citation: 'D.K. Basu v. State of West Bengal [1996] 10 Suppl. SCR 284 · (1997) 1 SCC 416'
+        },
+        {
+          id: 'jc-latasingh', ref: '2006 · Lata Singh', aliases: ['lata singh', '2006'], category: 'Personal Liberty', status: 'Good Law',
+          title: 'Lata Singh v. State of Uttar Pradesh (2006)',
+          summary: 'Protected the right of consenting adults to marry across caste boundaries without unlawful interference or harassment, affirming choice of spouse as a core aspect of personal liberty.',
+          tags: ['Choice of Spouse', 'Art. 21', 'Inter-Caste Marriage'],
+          citation: 'Lata Singh v. State of Uttar Pradesh (2006)'
+        },
+        {
+          id: 'jc-coelho', ref: '2007 · I.R. Coelho', aliases: ['coelho', 'i.r. coelho', '2007'], category: 'Ninth Schedule', status: '9-Judge Bench · Good Law',
+          title: 'I.R. Coelho v. State of Tamil Nadu (2007)',
+          summary: 'A 9-judge bench held unanimously that laws inserted into the Ninth Schedule after 24 April 1973 enjoy no blanket immunity from judicial review and can be struck down if they violate Fundamental Rights forming part of the Basic Structure or Golden Triangle.',
+          tags: ['9-Judge Bench', 'Art. 31B', 'Ninth Schedule'],
+          citation: 'I.R. Coelho v. State of Tamil Nadu (2007) — 9-Judge Bench'
+        },
+        {
+          id: 'jc-ktplantation', ref: '2011 · K.T. Plantation', aliases: ['kt plantation', '2011', '300a'], category: 'Property Rights', status: 'Good Law',
+          title: 'K.T. Plantation Pvt. Ltd. v. State of Karnataka (2011)',
+          summary: 'Examined the constitutional right to property under Article 300A, clarifying the constitutional limits and rule-of-law requirements governing legislative deprivation of private property.',
+          tags: ['Article 300A', 'Right to Property'],
+          citation: 'K.T. Plantation v. State of Karnataka (2011) — Art. 300A'
+        },
+        {
+          id: 'jc-lalita', ref: '2013 · Lalita Kumari', aliases: ['lalita kumari', '2013', 'fir'], category: 'Criminal Justice', status: 'Constitution Bench · Good Law',
+          title: 'Lalita Kumari v. Government of Uttar Pradesh (2013)',
+          summary: 'Held that registration of an FIR is mandatory when information discloses a cognizable offence, allowing a limited preliminary inquiry only in specified categories (such as matrimonial or commercial disputes) to ascertain whether a cognizable offence is disclosed.',
+          tags: ['Mandatory FIR', 'Cognizable Offence', 'BNSS S.173'],
+          citation: 'Lalita Kumari v. Government of Uttar Pradesh (2013)'
+        },
+        {
+          id: 'jc-arnesh', ref: '2014 · Arnesh Kumar', aliases: ['arnesh kumar', '2014', 'arrest'], category: 'Criminal Justice', status: 'Good Law',
+          title: 'Arnesh Kumar v. State of Bihar (2014)',
+          summary: 'Issued strict statutory safeguards against routine and mechanical arrests by police, particularly for offences punishable with imprisonment up to seven years, mandating notice of appearance before arrest.',
+          tags: ['Anti-Arbitrary Arrest', 'Up to 7 Years Offences'],
+          citation: 'Arnesh Kumar v. State of Bihar (2014)'
+        },
+        {
+          id: 'jc-nalsa', ref: '2014 · NALSA', aliases: ['nalsa', 'transgender'], category: 'Equality & Dignity', status: 'Good Law',
+          title: 'National Legal Services Authority (NALSA) v. Union of India (2014)',
+          summary: 'Recognised transgender persons as the "third gender" under the Constitution and affirmed every individual\'s fundamental right to self-identify their gender as an intrinsic part of dignity and personal liberty under Article 21.',
+          tags: ['Third Gender', 'Self-Identification', 'Arts. 14, 15, 21'],
+          citation: 'NALSA v. Union of India (2014)'
+        },
+        {
+          id: 'jc-shreya', ref: '2015 · Shreya Singhal', aliases: ['shreya singhal', '2015', '66a'], category: 'Free Speech', status: '2-Judge Bench · Good Law',
+          title: 'Shreya Singhal v. Union of India (2015)',
+          summary: 'Landmark 2-judge bench ruling safeguarding online freedom of speech and expression under Article 19(1)(a), distinguishing discussion and advocacy from incitement.',
+          tags: ['2-Judge Bench', 'Art. 19(1)(a)', 'Online Free Speech'],
+          citation: 'Shreya Singhal v. Union of India (2015) — 2-Judge Bench'
+        },
+        {
+          id: 'jc-njac', ref: '2015 · NJAC Case', aliases: ['njac', 'collegium'], category: 'Judicial Independence', status: '5-Judge Bench (4:1) · Good Law',
+          title: 'Supreme Court Advocates-on-Record Association v. Union of India — NJAC Case (2015)',
+          summary: 'A 5-judge Constitution Bench (4:1) struck down the National Judicial Appointments Commission framework, reaffirming judicial primacy in the Collegium system and judicial independence as part of the Basic Structure.',
+          tags: ['5-Judge (4:1)', 'Collegium', 'Judicial Independence'],
+          citation: 'Supreme Court AoR Association v. Union of India (NJAC, 2015) — 5-Judge (4:1)'
+        },
+        {
+          id: 'jc-puttaswamy', ref: '2017 · Puttaswamy', aliases: ['puttaswamy', '2017', 'privacy'], category: 'Personal Liberty', status: '9-Judge Unanimous · Good Law',
+          title: 'Justice K.S. Puttaswamy (Retd.) v. Union of India (2017)',
+          summary: 'A unanimous 9-judge bench held that the Right to Privacy is a Fundamental Right intrinsic to life and personal liberty under Article 21 (and Part III). Overruled older contrary rulings and formally overruled ADM Jabalpur (1976).',
+          tags: ['9-Judge Unanimous', 'Right to Privacy', 'Art. 21', 'Overruled ADM Jabalpur'],
+          citation: 'Justice K.S. Puttaswamy (Retd.) v. Union of India (2017) — 9-Judge Bench'
+        },
+        {
+          id: 'jc-shayara', ref: '2017 · Shayara Bano', aliases: ['shayara bano', 'triple talaq'], category: 'Gender Justice', status: '5-Judge Bench (3:2) · Good Law',
+          title: 'Shayara Bano v. Union of India (2017)',
+          summary: 'A 5-judge Constitution Bench (3:2 majority) declared instant triple talaq (talaq-e-biddat) manifestly arbitrary and unconstitutional, reinforcing gender equality under Article 14.',
+          tags: ['5-Judge (3:2)', 'Instant Triple Talaq Invalid', 'Art. 14'],
+          citation: 'Shayara Bano v. Union of India (2017) — 5-Judge Bench (3:2)'
+        },
+        {
+          id: 'jc-commoncause', ref: '2018 · Common Cause', aliases: ['common cause', 'euthanasia', 'living will'], category: 'Personal Liberty', status: '5-Judge Bench · Streamlined 2026',
+          title: 'Common Cause v. Union of India (2018)',
+          summary: 'A 5-judge Constitution Bench held that the right to die with dignity is part of Article 21, legalising passive euthanasia and Advance Medical Directives (living wills). Further streamlined in Harish Rana v. Union of India (11 March 2026).',
+          tags: ['5-Judge Bench', 'Passive Euthanasia', 'Living Wills', 'Art. 21'],
+          citation: 'Common Cause v. Union of India (2018) — 5-Judge Bench'
+        },
+        {
+          id: 'jc-navtej', ref: '2018 · Navtej Johar', aliases: ['navtej', '377', '2018'], category: 'Equality & Dignity', status: '5-Judge Unanimous · Good Law',
+          title: 'Navtej Singh Johar v. Union of India (2018)',
+          summary: 'A unanimous 5-judge Constitution Bench read down Section 377 IPC so it no longer criminalises consensual sexual acts between adults, holding that constitutional morality (dignity, liberty, equality under Arts. 14, 15, 21) prevails over social morality.',
+          tags: ['5-Judge Unanimous', 'Sec. 377 Read Down', 'Constitutional Morality'],
+          citation: 'Navtej Singh Johar v. Union of India (2018) — 5-Judge Unanimous'
+        },
+        {
+          id: 'jc-josephshine', ref: '2018 · Joseph Shine', aliases: ['joseph shine', '497', 'adultery'], category: 'Gender Justice', status: '5-Judge Bench · Good Law',
+          title: 'Joseph Shine v. Union of India (2018)',
+          summary: 'Struck down Section 497 IPC (criminal adultery) as unconstitutional under Articles 14, 15, and 21, holding that treating women as the property of their husbands violates dignity and equality.',
+          tags: ['Sec. 497 Struck Down', 'Arts. 14, 15, 21', 'Dignity'],
+          citation: 'Joseph Shine v. Union of India (2018)'
+        }
+      ],
+
+      judgments_recent: [
+        {
+          id: 'jr-baranwal', ref: '2023 · Anoop Baranwal', aliases: ['baranwal', 'eci', '2023'], category: 'Electoral Democracy', status: 'Constitution Bench',
+          title: 'Anoop Baranwal v. Union of India (2023)',
+          summary: 'Held unanimously that an independent Election Commission is essential to free and fair elections (a Basic Feature). Directed that until Parliament enacts a law, ECI appointments be made on the advice of a committee of the PM, Leader of Opposition, and CJI. (Parliament subsequently enacted the 2023 law replacing the CJI with a Union Cabinet Minister; constitutional challenge referred toward a 5-judge bench in 2026.)',
+          tags: ['ECI Independence', 'PM–LoP–CJI Committee', '2026 Split Verdict'],
+          citation: 'Anoop Baranwal v. Union of India (2023)'
+        },
+        {
+          id: 'jr-supriyo', ref: '2023 · Supriyo', aliases: ['supriyo', 'marriage equality'], category: 'Constitutional Rights', status: 'Constitution Bench',
+          title: 'Supriyo @ Supriya Chakraborty v. Union of India (2023)',
+          summary: 'Constitution Bench declined to recognise a fundamental right to same-sex marriage under existing statutory frameworks, leaving legislative creation or modification of marriage statutes to Parliament.',
+          tags: ['Marriage Equality', 'Separation of Powers'],
+          citation: 'Supriyo v. Union of India (2023) — Constitution Bench'
+        },
+        {
+          id: 'jr-art370', ref: '2023 · Art. 370', aliases: ['article 370', 'in re article 370', '370'], category: 'Federalism', status: '5-Judge Bench',
+          title: 'In Re: Article 370 of the Constitution (2023)',
+          summary: 'A 5-judge Constitution Bench upheld the validity of the August 2019 Presidential Orders (C.O. 272 and 273) ending the special-status framework of Jammu & Kashmir under Article 370, examining asymmetric federalism and constitutional procedure.',
+          tags: ['5-Judge Bench', 'Art. 370', 'Federalism', 'J&K'],
+          citation: 'In Re: Article 370 of the Constitution (2023) — 5-Judge Bench'
+        },
+        {
+          id: 'jr-electoral', ref: '2024 · Electoral Bonds', aliases: ['electoral bonds', 'adr', '2024'], category: 'Electoral Democracy', status: '5-Judge Unanimous (15 Feb 2024)',
+          title: 'Association for Democratic Reforms (ADR) v. Union of India — Electoral Bonds (2024)',
+          summary: 'A unanimous 5-judge bench (CJI D.Y. Chandrachud, Justices Sanjiv Khanna, B.R. Gavai, J.B. Pardiwala, Manoj Misra) struck down the 2018 Electoral Bonds Scheme and related Finance Act 2017 amendments, holding anonymous political funding violates voters\' right to information under Article 19(1)(a) and enables quid pro quo corporate funding.',
+          tags: ['5-Judge Unanimous', '15 Feb 2024', 'Art. 19(1)(a)', 'Right to Information'],
+          citation: 'Association for Democratic Reforms v. Union of India (15 Feb 2024) — 5-Judge Bench'
+        },
+        {
+          id: 'jr-hcbar', ref: '2024 · HC Bar Allahabad', aliases: ['hc bar', 'stay order', 'asian resurfacing'], category: 'Judicial Procedure', status: '5-Judge Unanimous (29 Feb 2024)',
+          title: 'High Court Bar Association Allahabad v. State of Uttar Pradesh (2024)',
+          summary: 'A unanimous 5-judge bench overturned Asian Resurfacing (2018), holding that interim stay orders passed by High Courts in civil and criminal trials do NOT lapse automatically after six months; vacating stays requires reasoned judicial discretion.',
+          tags: ['5-Judge Unanimous', '29 Feb 2024', 'No Automatic Stay Vacation'],
+          citation: 'High Court Bar Association Allahabad v. State of U.P. (29 Feb 2024)'
+        },
+        {
+          id: 'jr-sitasoren', ref: '2024 · Sita Soren', aliases: ['sita soren', 'bribery', 'immunity'], category: 'Parliamentary Privilege', status: '7-Judge Bench (4 Mar 2024)',
+          title: 'Sita Soren v. Union of India (2024)',
+          summary: 'A 7-judge Constitution Bench overruled the 25-year-old P.V. Narasimha Rao (1998) precedent, holding that legislators enjoy NO parliamentary immunity from criminal prosecution for accepting bribes in connection with speeches or votes in Parliament or State Assemblies.',
+          tags: ['7-Judge Bench', '4 Mar 2024', 'Overruled P.V. Narasimha Rao'],
+          citation: 'Sita Soren v. Union of India (4 March 2024) — 7-Judge Bench'
+        },
+        {
+          id: 'jr-mada', ref: '2024 · MADA v. SAIL', aliases: ['mada', 'sail', 'royalty', 'mineral'], category: 'Fiscal Federalism', status: '9-Judge Bench (8:1 · 25 Jul 2024)',
+          title: 'Mineral Area Development Authority (MADA) v. Steel Authority of India (2024)',
+          summary: 'A 9-judge Constitution Bench (8:1, Justice B.V. Nagarathna dissenting) overruled India Cements (1989) and held that mineral "royalty" under the MMDR Act, 1957 is NOT a tax, affirming States\' legislative authority to levy taxes on mineral rights and mineral-bearing land.',
+          tags: ['9-Judge (8:1)', '25 Jul 2024', 'States\' Tax Power', 'MMDR Act'],
+          citation: 'Mineral Area Development Authority v. SAIL (25 July 2024) — 9-Judge Bench (8:1)'
+        },
+        {
+          id: 'jr-davinder', ref: '2024 · Davinder Singh', aliases: ['davinder singh', 'sub-classification', 'sc st'], category: 'Equality & Reservations', status: '7-Judge Bench (6:1 · 1 Aug 2024)',
+          title: 'State of Punjab v. Davinder Singh (2024)',
+          summary: 'A 7-judge Constitution Bench (6:1, Justice Bela M. Trivedi dissenting) upheld States\' constitutional power to create sub-classifications within Scheduled Castes and Scheduled Tribes to ensure substantive equality for more backward groups within the reserved category.',
+          tags: ['7-Judge (6:1)', '1 Aug 2024', '2024 INSC 562', 'SC/ST Sub-Classification'],
+          citation: 'State of Punjab v. Davinder Singh [2024] 8 S.C.R. 1321 : 2024 INSC 562'
+        },
+        {
+          id: 'jr-sec6a', ref: '2024 · Section 6A', aliases: ['section 6a', '6a', 'citizenship'], category: 'Citizenship & Federalism', status: '5-Judge Bench (4:1 · 17 Oct 2024)',
+          title: 'In Re: Section 6A of the Citizenship Act, 1955 (2024)',
+          summary: 'A 5-judge Constitution Bench (4:1 majority) upheld the constitutional validity of Section 6A of the Citizenship Act, 1955 enacted pursuant to the Assam Accord.',
+          tags: ['5-Judge (4:1)', '17 Oct 2024', 'Citizenship Act S.6A'],
+          citation: 'In Re: Section 6A of the Citizenship Act, 1955 (17 Oct 2024) — 5-Judge (4:1)'
+        },
+        {
+          id: 'jr-property', ref: '2024 · Property Owners', aliases: ['property owners', '39b', 'material resources'], category: 'Property & DPSP', status: '9-Judge Bench (Nov 2024)',
+          title: 'Property Owners Association v. State of Maharashtra (2024)',
+          summary: 'A 9-judge Constitution Bench interpreted "material resources of the community" under Article 39(b), clarifying that not all private property automatically qualifies as a community material resource, while unanimously confirming that Article 31C remains in the Constitution.',
+          tags: ['9-Judge Bench', 'Nov 2024', 'Art. 39(b)', 'Art. 31C'],
+          citation: 'Property Owners Association v. State of Maharashtra (Nov 2024) — 9-Judge Bench'
+        },
+        {
+          id: 'jr-rambhadevi', ref: '2024 · Rambha Devi', aliases: ['rambha devi', 'lmv', 'motor'], category: 'Commercial & Transport', status: '5-Judge Bench (6 Nov 2024)',
+          title: 'Bajaj Allianz General Insurance Co. Ltd. v. Rambha Devi (2024)',
+          summary: 'A 5-judge Constitution Bench ruled that a driver holding a Light Motor Vehicle (LMV) licence is legally entitled to drive a transport vehicle whose unladen weight does not exceed 7,500 kg without needing a separate endorsement.',
+          tags: ['5-Judge Bench', '6 Nov 2024', 'LMV up to 7,500 kg'],
+          citation: 'Bajaj Allianz General Insurance v. Rambha Devi (6 Nov 2024) — 5-Judge Bench'
+        },
+        {
+          id: 'jr-harishrana', ref: '2026 · Harish Rana', aliases: ['harish rana', '2026', 'canh', 'euthanasia'], category: 'Personal Liberty (2026)', status: '2026 INSC 222 (11 Mar 2026)',
+          title: 'Harish Rana v. Union of India (2026)',
+          summary: 'Justices J.B. Pardiwala and K.V. Viswanathan held that Clinically Assisted Nutrition and Hydration (CANH) qualifies as "medical treatment" that can be lawfully withdrawn under India\'s passive euthanasia framework, streamlining the Common Cause (2018) guidelines.',
+          tags: ['2026 INSC 222', '11 Mar 2026', 'CANH & Passive Euthanasia', 'Art. 21'],
+          citation: 'Harish Rana v. Union of India, 2026 INSC 222 (11 March 2026)'
+        },
+        {
+          id: 'jr-biharsir', ref: '2026 · ADR v. ECI', aliases: ['bihar sir', 'adr eci', '2026 insc 564'], category: 'Electoral Law (2026)', status: '2026 INSC 564 (27 May 2026)',
+          title: 'Association for Democratic Reforms v. Election Commission of India — Bihar SIR (2026)',
+          summary: 'Chief Justice Surya Kant and Justice Joymalya Bagchi examined the legality of the Bihar Special Intensive Revision (SIR) of electoral rolls (7.42 crore electors), holding that the Election Commission is empowered to undertake a limited inquiry into citizenship for determining electoral-roll eligibility.',
+          tags: ['2026 INSC 564', '27 May 2026', 'CJI Surya Kant', 'Electoral Roll'],
+          citation: 'Association for Democratic Reforms v. ECI, 2026 INSC 564 (27 May 2026)'
+        },
+        {
+          id: 'jr-poojaramesh', ref: '2026 · Pooja Ramesh Singh', aliases: ['pooja ramesh', 'ai', 'hallucinated', '2026 insc 668'], category: 'Judicial Integrity & AI (2026)', status: '2026 INSC 668 (2 Jul 2026)',
+          title: 'Pooja Ramesh Singh v. Jammu and Kashmir Bank Ltd. (2026)',
+          summary: 'Justices P.S. Narasimha and Alok Aradhe declared ZERO TOLERANCE for the Bar or Bench citing AI-generated fake or hallucinated case law as precedent without verification. Held that a decision founded on hallucinated material is no decision at all and must be set aside, while clarifying that legitimate AI assistance remains permissible; directed the Bar Council of India to constitute a committee.',
+          tags: ['2026 INSC 668', '2 Jul 2026', 'AI Precedent Verification', 'BCI Directive'],
+          citation: 'Pooja Ramesh Singh v. Jammu & Kashmir Bank Ltd., 2026 INSC 668 (2 July 2026)'
+        }
+      ]
+    };
+
+    const CRIMINAL_MAPPER = [
+      { code: 'BNS', oldSec: 'IPC S.302', newSec: 'BNS S.103', subject: 'Murder — punishment for murder & mob lynching provisions' },
+      { code: 'BNS', oldSec: 'IPC S.375–376', newSec: 'BNS S.64–71', subject: 'Sexual offences — consolidated with enhanced penalties' },
+      { code: 'BNS', oldSec: 'IPC S.124A', newSec: 'BNS S.152', subject: 'Sedition removed → Acts endangering sovereignty, unity & integrity of India' },
+      { code: 'BNS', oldSec: 'IPC S.304A', newSec: 'BNS S.106(2)', subject: 'Death by rash/negligent driving — up to 10 years if driver flees scene' },
+      { code: 'BNS', oldSec: 'New (No IPC eq.)', newSec: 'BNS S.4', subject: 'Community service formally introduced as a punishment' },
+      { code: 'BNS', oldSec: 'New (No IPC eq.)', newSec: 'BNS S.111', subject: 'Organised crime codified in general penal code' },
+      { code: 'BNS', oldSec: 'New (No IPC eq.)', newSec: 'BNS S.112', subject: 'Petty organised crime (gang theft, snatching, cheating)' },
+      { code: 'BNS', oldSec: 'New (No IPC eq.)', newSec: 'BNS S.113', subject: 'Terrorist act directly incorporated into penal code' },
+      { code: 'BNSS', oldSec: 'CrPC S.438', newSec: 'BNSS S.482', subject: 'Anticipatory bail (direction for grant of bail apprehending arrest)' },
+      { code: 'BNSS', oldSec: 'CrPC S.439', newSec: 'BNSS S.483', subject: 'Regular bail — special powers of High Court or Court of Session' },
+      { code: 'BNSS', oldSec: 'CrPC S.154 (Expanded)', newSec: 'BNSS S.173 & 173(4)', subject: 'Zero FIR (any police station), e-FIR & victim\'s right to FIR copy' },
+      { code: 'BNSS', oldSec: 'New Digital Rule', newSec: 'BNSS S.64', subject: 'Electronic issuance and service of court summons' },
+      { code: 'BNSS', oldSec: 'New Safeguard', newSec: 'BNSS S.185', subject: 'Mandatory CCTV / audio-video recording for search of premises' },
+      { code: 'BNSS', oldSec: 'CrPC S.173 (Timeline)', newSec: 'BNSS S.193', subject: '90-day timeline for investigation progress updates to informant/victim' },
+      { code: 'BNSS', oldSec: 'CrPC S.82–83 (Expanded)', newSec: 'BNSS S.84', subject: 'Proclamation & attachment of property of absconding accused' },
+      { code: 'BSA', oldSec: 'IEA S.65B', newSec: 'BSA S.63', subject: 'Electronic & digital records as primary evidence + Section 63 certificate' },
+      { code: 'BSA', oldSec: 'IEA S.101', newSec: 'BSA S.104', subject: 'Burden of proof — general rule in judicial proceedings' },
+      { code: 'BSA', oldSec: 'IEA S.30 (Expanded)', newSec: 'BSA S.24', subject: 'Joint trial confession including absconding co-accused' },
+      { code: 'BSA', oldSec: 'IEA S.133', newSec: 'BSA S.138', subject: 'Accomplice testimony and tightened corroboration standard' }
+    ];
+
+    const PREAMBLE_TEXTS = {
+      en: {
+        title: 'WE, THE PEOPLE OF INDIA',
+        text: 'having solemnly resolved to constitute India into a SOVEREIGN SOCIALIST SECULAR DEMOCRATIC REPUBLIC and to secure to all its citizens: JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity; and to promote among them all FRATERNITY assuring the dignity of the individual and the unity and integrity of the Nation; IN OUR CONSTITUENT ASSEMBLY this twenty-sixth day of November, 1949, do HEREBY ADOPT, ENACT AND GIVE TO OURSELVES THIS CONSTITUTION.',
+        note: 'Official English text as amended by the Constitution (42nd Amendment) Act, 1976 (adding Socialist, Secular, and Integrity).'
+      },
+      hi: {
+        title: 'हम, भारत के लोग',
+        text: 'भारत को एक सम्पूर्ण प्रभुत्व-सम्पन्न, समाजवादी, पंथनिरपेक्ष, लोकतंत्रात्मक गणराज्य बनाने के लिए, तथा उसके समस्त नागरिकों को: सामाजिक, आर्थिक और राजनैतिक न्याय, विचार, अभिव्यक्ति, विश्वास, धर्म और उपासना की स्वतंत्रता, प्रतिष्ठा और अवसर की समता प्राप्त कराने के लिए, तथा उन सब में व्यक्ति की गरिमा और राष्ट्र की एकता और अखंडता सुनिश्चित करने वाली बंधुता बढ़ाने के लिए दृढ़संकल्प होकर अपनी इस संविधान सभा में आज तारीख 26 नवम्बर, 1949 ई. को एतद्द्वारा इस संविधान को अंगीकृत, अधिनियमित और आत्मार्पित करते हैं।',
+        note: 'भारत का संविधान — उद्देशिका (42वें संविधान संशोधन अधिनियम, 1976 द्वारा संशोधित)।'
+      },
+      sa: {
+        title: 'वयं भारतस्य जनाः',
+        text: 'भारतं सम्पूर्णप्रभुत्वसम्पन्नं समाजवादिनं पन्थनिरपेक्षं लोकतन्त्रात्मकं गणराज्यं निर्मातुम्, अस्य सर्वेभ्यः नागरिकेभ्यः सामाजिकम् आर्थिकं राजनैतिकं च न्यायम्, विचार-अभिव्यक्ति-विश्वास-धर्म-उपासनानां स्वतन्त्रताम्, प्रतिष्ठा-अवसरयोः समतां च प्रापयितुम्, तेषु सर्वेषु व्यक्तिगरिमां राष्ट्रैकताम् अखण्डतां च सुनिश्चेतुं बन्धुतां वर्धयितुं दृढसङ्कल्पाः सन्तः अस्माकं संविधानसभायाम् अद्य 26 नवम्बर 1949 दिनाङ्के एतत् संविधानम् अङ्गीकुर्मः, अधिनियमामः, आत्मार्पयामश्च।',
+        note: 'भारतस्य संविधानम् — उद्देशिका (संस्कृत-रूपान्तरम्)।'
+      },
+      bn: {
+        title: 'আমরা, ভারতের জনগণ',
+        text: 'ভারতকে একটি সার্বভৌম, সমাজতান্ত্রিক, ধর্মনিরপেক্ষ, গণতান্ত্রিক সাধারণতন্ত্র রূপে গড়ে তুলতে এবং এর সকল নাগরিকের জন্য সামাজিক, অর্থনৈতিক ও রাজনৈতিক ন্যায়বিচার; চিন্তা, মতপ্রকাশ, বিশ্বাস, ধর্ম ও উপাসনার স্বাধীনতা; মর্যাদা ও সুযোগের সমতা নিশ্চিত করতে এবং ব্যক্তির মর্যাদা ও জাতির ঐক্য ও সংহতি সুনিশ্চিতকারী ভ্রাতৃত্ববোধ গড়ে তুলতে দৃঢ়সংকল্প হয়ে আমাদের গণপরিষদে আজ ২৬ নভেম্বর, ১৯৪৯ তারিখে এই সংবিধান গ্রহণ, বিধিবদ্ধ ও আত্মার্পণ করছি।',
+        note: 'ভারতের সংবিধান — প্রস্তাবনা (বাংলা)।'
+      },
+      ta: {
+        title: 'இந்திய மக்களாகிய நாம்',
+        text: 'இந்தியாவை இறையாண்மை, சமதர்ம, சமயச்சார்பற்ற, மக்களாட்சி குடியரசாக அமைக்கவும், அதன் அனைத்துக் குடிமக்களுக்கும் சமூக, பொருளாதார மற்றும் அரசியல் நீதி; சிந்தனை, கருத்து, நம்பிக்கை, சமயம் மற்றும் வழிபாட்டு சுதந்திரம்; தகுதி மற்றும் வாய்ப்பு சமத்துவம் ஆகியவற்றை உறுதிசெய்யவும், தனிநபர் கண்ணியத்தையும் தேசத்தின் ஒற்றுமை மற்றும் ஒருமைப்பாட்டையும் உறுதிப்படுத்தும் சகோதரத்துவத்தை வளர்க்கவும் 1949 நவம்பர் 26 அன்று இந்த அரசியலமைப்பை ஏற்று, இயற்றி நமக்கு நாமே வழங்கிக்கொள்கிறோம்.',
+        note: 'இந்திய அரசியலமைப்பு — முகவுரை (தமிழ்).'
+      },
+      te: {
+        title: 'భారతదేశ ప్రజలమైన మేము',
+        text: 'భారతదేశాన్ని సర్వసత్తాక, సామ్యవాద, లౌకిక, ప్రజాస్వామ్య గణతంత్ర రాజ్యంగా నిర్మించుకోవడానికి, పౌరులందరికీ సామాజిక, ఆర్థిక, రాజకీయ న్యాయం; ఆలోచన, భావప్రకటన, విశ్వాసం, ధర్మం, ఆరాధన స్వేచ్ఛ; హోదా మరియు అవకాశాలలో సమానత్వం; వ్యక్తి గౌరవాన్ని, జాతి ఐక్యతను, సమగ్రతను కాపాడే సౌభ్రాతృత్వాన్ని పెంపొందించడానికి 1949 నవంబర్ 26న ఈ రాజ్యాంగాన్ని ఆమోదించి, శాసనంగా రూపొందించి మాకు మేము సమర్పించుకుంటున్నాము.',
+        note: 'భారత రాజ్యాంగం — ప్రవేశిక (తెలుగు).'
+      },
+      mr: {
+        title: 'आम्ही, भारताचे लोक',
+        text: 'भारताचे एक सार्वभौम, समाजवादी, धर्मनिरपेक्ष, लोकशाही गणराज्य घडविण्याचा व त्याच्या सर्व नागरिकांस सामाजिक, आर्थिक व राजनैतिक न्याय; विचार, अभिव्यक्ती, विश्वास, श्रद्धा व उपासना यांचे स्वातंत्र्य; दर्जाची व संधीची समानता निश्चितपणे प्राप्त करून देण्याचा आणि व्यक्तीची प्रतिष्ठा व राष्ट्राची एकता आणि एकात्मता यांचे आश्वासन देणारी बंधुता प्रवर्धित करण्याचा संकल्पपूर्वक निर्धार करून आज दिनांक २६ नोव्हेंबर, १९४९ रोजी हे संविधान अंगीकृत आणि अधिनियमित करून स्वतःप्रत अर्पण करीत आहोत.',
+        note: 'भारताचे संविधान — उद्देशिका (मराठी).'
+      },
+      kn: {
+        title: 'ಭಾರತದ ಪ್ರಜೆಗಳಾದ ನಾವು',
+        text: 'ಭಾರತವನ್ನು ಒಂದು ಸಾರ್ವಭೌಮ, ಸಮಾಜವಾದಿ, ಜಾತ್ಯತೀತ, ಪ್ರಜಾಸತ್ತಾತ್ಮಕ ಗಣರಾಜ್ಯವನ್ನಾಗಿ ರಚಿಸಲು ಮತ್ತು ಅದರ ಸಮಸ್ತ ನಾಗರಿಕರಿಗೆ ಸಾಮಾಜಿಕ, ಆರ್ಥಿಕ ಮತ್ತು ರಾಜಕೀಯ ನ್ಯಾಯ; ವಿಚಾರ, ಅಭಿವ್ಯಕ್ತಿ, ನಂಬಿಕೆ, ಧರ್ಮ ಮತ್ತು ಉಪಾಸನೆಯ ಸ್ವಾತಂತ್ರ್ಯ; ಸ್ಥಾನಮಾನ ಮತ್ತು ಅವಕಾಶದ ಸಮಾನತೆ; ವ್ಯಕ್ತಿಯ ಗೌರವ ಮತ್ತು ರಾಷ್ಟ್ರದ ಏಕತೆ ಹಾಗೂ ಸಮಗ್ರತೆಯನ್ನು ಖಾತ್ರಿಪಡಿಸುವ ಭ್ರಾತೃತ್ವವನ್ನು ಬೆಳೆಸಲು 1949 ನವೆಂಬರ್ 26ರಂದು ಈ ಸಂವಿಧಾನವನ್ನು ಅಂಗೀಕರಿಸಿ, ಶಾಸನೀಕರಿಸಿ ನಮಗೆ ನಾವೇ ಅರ್ಪಿಸಿಕೊಳ್ಳುತ್ತೇವೆ.',
+        note: 'ಭಾರತದ ಸಂವಿಧಾನ — ಪ್ರಸ್ತಾವನೆ (ಕನ್ನಡ).'
+      }
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & SAFE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'bvg_legal_repo_v1';
+    let state = {
+      activeVolume: 'constitution',
+      topicFilter: 'all',
+      searchQuery: '',
+      globalSearch: false,
+      bookmarksOnly: false,
+      mapperFilter: 'all',
+      mapperQuery: '',
+      preambleLang: 'en',
+      jsonEndpoint: 'constitution',
+      inspectedEntry: null,
+      bookmarks: {},
+      notes: {},
+      droneActive: false,
+      speakingId: null
+    };
+
+    function loadPersistedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.bookmarks = parsed.bookmarks || {};
+            state.notes = parsed.notes || {};
+          }
+        }
+      } catch (e) {
+        // Safe fallback when storage is unavailable
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          bookmarks: state.bookmarks,
+          notes: state.notes
+        }));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    // =========================================================================
+    // 3. AUDIO ENGINE (WEB AUDIO AMBIENT DRONE + WEB SPEECH + WAVEFORM CANVAS)
+    // =========================================================================
+    let audioCtx = null;
+    let droneOscs = [];
+    let droneGain = null;
+    let waveAnimId = null;
+    let wavePhase = 0;
+
+    function toggleDrone() {
+      if (state.droneActive) {
+        stopDrone();
+      } else {
+        startDrone();
+      }
+    }
+
+    function startDrone() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          showToast('Web Audio not supported in this browser.');
+          return;
+        }
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        stopDrone(true);
+        droneGain = audioCtx.createGain();
+        droneGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        droneGain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 1.0);
+        droneGain.connect(audioCtx.destination);
+
+        // Gentle harmonised Sa-Pa-Sa meditative study resonance (130.81Hz, 196Hz, 261.63Hz)
+        const freqs = [130.81, 196.0, 261.63];
+        droneOscs = freqs.map((f, idx) => {
+          const osc = audioCtx.createOscillator();
+          const subGain = audioCtx.createGain();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+          subGain.gain.setValueAtTime(idx === 0 ? 0.55 : 0.22, audioCtx.currentTime);
+          osc.connect(subGain);
+          subGain.connect(droneGain);
+          osc.start();
+          return osc;
+        });
+
+        state.droneActive = true;
+        updateAudioButtons();
+        showToast('Study resonance drone started');
+      } catch (err) {
+        showToast('Unable to start audio resonance');
+      }
+    }
+
+    function stopDrone(silent) {
+      try {
+        if (droneGain && audioCtx) {
+          droneGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        }
+        droneOscs.forEach(o => { try { o.stop(); o.disconnect(); } catch (e) {} });
+        droneOscs = [];
+      } catch (e) {}
+      state.droneActive = false;
+      updateAudioButtons();
+      if (!silent) showToast('Study resonance stopped');
+    }
+
+    function speakText(text, entryId) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Speech synthesis is not available in this browser.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const rateEl = document.getElementById('speechRateSelect');
+      utter.rate = rateEl ? parseFloat(rateEl.value) || 1.0 : 1.0;
+      utter.onend = () => { state.speakingId = null; renderEntries(); };
+      utter.onerror = () => { state.speakingId = null; renderEntries(); };
+      state.speakingId = entryId || 'preamble';
+      window.speechSynthesis.speak(utter);
+      renderEntries();
+      showToast('Reading aloud...');
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.speakingId = null;
+      renderEntries();
+    }
+
+    function updateAudioButtons() {
+      const heroLabel = document.getElementById('heroDroneLabel');
+      const heroDot = document.getElementById('heroDroneDot');
+      const readerBtn = document.getElementById('readerDroneBtn');
+      if (heroLabel) heroLabel.textContent = state.droneActive ? 'Stop Study Resonance' : 'Start Study Resonance';
+      if (heroDot) {
+        heroDot.className = state.droneActive
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse'
+          : 'w-2.5 h-2.5 rounded-full bg-gold/50';
+      }
+      if (readerBtn) readerBtn.textContent = state.droneActive ? 'Drone: On' : 'Drone: Off';
+    }
+
+    function startWaveformLoop() {
+      const canvas = document.getElementById('waveformCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (waveAnimId) cancelAnimationFrame(waveAnimId);
+
+      function draw() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const active = state.droneActive || state.speakingId !== null;
+        const amp = active ? 10 : 2.5;
+        const speed = state.speakingId ? 0.14 : (state.droneActive ? 0.06 : 0.025);
+        wavePhase += speed;
+
+        ctx.beginPath();
+        ctx.strokeStyle = active ? '#d8b062' : 'rgba(216,176,98,0.45)';
+        ctx.lineWidth = 1.8;
+        for (let x = 0; x < w; x++) {
+          const y = h / 2 + Math.sin(x * 0.08 + wavePhase) * amp * Math.sin((x / w) * Math.PI);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        waveAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // =========================================================================
+    // 4. HELPERS (COPY, TOAST, ESCAPE)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const textEl = document.getElementById('toastText');
+      if (!toast || !textEl) return;
+      textEl.textContent = msg;
+      toast.classList.remove('toast-exit');
+      toast.classList.add('toast-enter');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('toast-enter');
+        toast.classList.add('toast-exit');
+      }, 2400);
+    }
+
+    function copyToClipboard(str, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => {
+          showToast(label || 'Copied to clipboard');
+        }).catch(() => fallbackCopy(str, label));
+      } else {
+        fallbackCopy(str, label);
+      }
+    }
+
+    function fallbackCopy(str, label) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(label || 'Copied to clipboard');
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escHtml(s) {
+      return String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderCollectionCards() {
+      const grid = document.getElementById('collectionGrid');
+      if (!grid) return;
+      grid.innerHTML = VOLUMES.map((vol, idx) => {
+        const isActive = vol.id === state.activeVolume;
+        return `
+          <article data-vol-id="${vol.id}" class="book-card bg-gradient-to-br ${vol.spineColor} text-ivory p-5 pl-8 shadow-md ${isActive ? 'ring-2 ring-gold' : ''}">
+            <div class="book-spine"></div>
+            <div class="book-inner-frame p-4 h-full flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="text-[10px] uppercase tracking-[0.18em] text-goldLight font-semibold">Vol. 0${idx + 1}</span>
+                  <span class="px-2 py-0.5 rounded bg-gold/20 border border-gold/40 text-[11px] text-goldLight font-medium">${escHtml(vol.badge)}</span>
+                </div>
+                <div class="font-deva text-sm text-goldLight/95">${escHtml(vol.deva)}</div>
+                <h3 class="font-editorial text-xl sm:text-2xl text-ivory mt-0.5 leading-snug">${escHtml(vol.title)}</h3>
+                <p class="text-xs text-parchment/80 mt-2 leading-relaxed">${escHtml(vol.description)}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-gold/20 flex items-center justify-between text-xs text-goldLight font-semibold">
+                <span>${isActive ? 'Currently Open' : 'Open Volume'}</span>
+                <span>→</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-vol-id]').forEach(card => {
+        card.addEventListener('click', () => {
+          selectVolume(card.getAttribute('data-vol-id'), true);
+        });
+      });
+    }
+
+    function renderVolumeTabs() {
+      const tabsEl = document.getElementById('volumeTabs');
+      if (!tabsEl) return;
+      tabsEl.innerHTML = VOLUMES.map(vol => {
+        const active = vol.id === state.activeVolume;
+        return `
+          <button type="button" data-tab-vol="${vol.id}" class="px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${active ? 'bg-gold text-forestDark shadow' : 'bg-white/10 text-parchment/85 hover:bg-white/15 border border-gold/25'}">
+            ${escHtml(vol.title)}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('[data-tab-vol]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectVolume(btn.getAttribute('data-tab-vol'), false);
+        });
+      });
+    }
+
+    function getActiveEntriesPool() {
+      if (state.globalSearch && state.searchQuery.trim()) {
+        return Object.keys(ENTRIES).flatMap(volId =>
+          ENTRIES[volId].map(item => Object.assign({ _volId: volId }, item))
+        );
+      }
+      return (ENTRIES[state.activeVolume] || []).map(item =>
+        Object.assign({ _volId: state.activeVolume }, item)
+      );
+    }
+
+    function populateFiltersForVolume() {
+      const pool = ENTRIES[state.activeVolume] || [];
+      const topicSelect = document.getElementById('topicFilterSelect');
+      const jumpSelect = document.getElementById('jumpSelect');
+      if (topicSelect) {
+        const cats = Array.from(new Set(pool.map(e => e.category)));
+        topicSelect.innerHTML = '<option value="all">All Categories (' + pool.length + ')</option>' +
+          cats.map(c => `<option value="${escHtml(c)}" ${state.topicFilter === c ? 'selected' : ''}>${escHtml(c)}</option>`).join('');
+      }
+      if (jumpSelect) {
+        jumpSelect.innerHTML = '<option value="">Select Article / Section / Case...</option>' +
+          pool.map(e => `<option value="${escHtml(e.id)}">${escHtml(e.ref)} — ${escHtml(e.title.slice(0, 62))}</option>`).join('');
+      }
+    }
+
+    function renderEntries() {
+      const container = document.getElementById('entriesContainer');
+      const countLabel = document.getElementById('resultCountLabel');
+      const badgeEl = document.getElementById('bookmarkCountBadge');
+      if (!container) return;
+
+      const totalSaved = Object.keys(state.bookmarks).filter(k => state.bookmarks[k]).length;
+      if (badgeEl) badgeEl.textContent = String(totalSaved);
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = getActiveEntriesPool().filter(item => {
+        if (state.bookmarksOnly && !state.bookmarks[item.id]) return false;
+        if (!state.globalSearch && state.topicFilter !== 'all' && item.category !== state.topicFilter) return false;
+        if (!q) return true;
+        const hay = [
+          item.ref, item.title, item.summary, item.category, item.status,
+          item.citation, (item.tags || []).join(' '), (item.aliases || []).join(' ')
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (countLabel) {
+        countLabel.textContent = filtered.length + (filtered.length === 1 ? ' entry' : ' entries');
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 px-4 rounded-xl bg-parchment/70 border border-dashed border-[#cfc0a5]">
+            <div class="font-editorial text-xl text-forestDark">No matching legal entries found</div>
+            <p class="text-sm text-muted mt-1">Try clearing your filter, enabling "Search all 6 volumes", or using the Direct Go To box (e.g., Art 21, BNS 103, 1973).</p>
+            <button id="resetFiltersInlineBtn" type="button" class="mt-4 px-4 py-2 rounded-lg bg-forest text-ivory text-xs font-semibold hover:bg-forestDark">Reset Filters</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById('resetFiltersInlineBtn');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', () => {
+            state.topicFilter = 'all';
+            state.searchQuery = '';
+            state.bookmarksOnly = false;
+            document.getElementById('searchInput').value = '';
+            document.getElementById('bookmarksOnlyToggle').checked = false;
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            populateFiltersForVolume();
+            renderEntries();
+          });
+        }
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const saved = Boolean(state.bookmarks[item.id]);
+        const noteVal = state.notes[item.id] || '';
+        const isSpeaking = state.speakingId === item.id;
+        return `
+          <article id="entry-${escHtml(item.id)}" class="rounded-xl bg-parchment/55 border border-[#dccfb8] hover:border-gold/70 transition-all p-5">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-forestDark text-goldLight font-mono text-xs font-semibold tracking-wide">${escHtml(item.ref)}</span>
+                <span class="px-2.5 py-1 rounded-md bg-gold/15 border border-gold/35 text-forestDark text-xs font-medium">${escHtml(item.category)}</span>
+                <span class="px-2.5 py-1 rounded-md bg-crimson/10 text-crimson text-xs font-medium">${escHtml(item.status)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="listen" data-id="${escHtml(item.id)}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${isSpeaking ? 'bg-crimson text-ivory border-crimson' : 'bg-ivory border-[#cfc0a5] text-forestDark hover:border-gold'}">
+                  ${isSpeaking ? 'Speaking...' : 'Listen'}
+                </button>
+                <button type="button" data-action="bookmark" data-id="${escHtml(item.id)}" class="px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${saved ? 'bg-gold text-forestDark border-gold' : 'bg-ivory border-[#cfc0a5] text-forestDark hover:border-gold'}">
+                  ${saved ? 'Saved ★' : 'Save ☆'}
+                </button>
+              </div>
+            </div>
+
+            <h3 class="font-editorial text-xl sm:text-2xl text-forestDark mt-3 leading-snug">${escHtml(item.title)}</h3>
+            <p class="text-sm sm:text-[15px] text-ink/90 leading-relaxed mt-2">${escHtml(item.summary)}</p>
+
+            <div class="mt-3 flex flex-wrap items-center gap-1.5">
+              ${(item.tags || []).map(t => `<button type="button" data-tag-search="${escHtml(t)}" class="px-2 py-0.5 rounded bg-ivory border border-[#dccfb8] hover:border-gold text-[11px] text-muted hover:text-forestDark transition-colors"># ${escHtml(t)}</button>`).join('')}
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-[#e2d6c1] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-mono text-[11px] text-muted">${escHtml(item.citation)}</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-action="copy" data-id="${escHtml(item.id)}" class="text-forest hover:text-gold font-semibold">Copy Citation</button>
+                <span class="text-[#cfc0a5]">•</span>
+                <button type="button" data-action="note" data-id="${escHtml(item.id)}" class="text-forest hover:text-gold font-semibold">${noteVal ? 'Edit Note' : 'Add Note'}</button>
+                <span class="text-[#cfc0a5]">•</span>
+                <button type="button" data-action="json" data-id="${escHtml(item.id)}" class="text-forest hover:text-gold font-semibold">Inspect JSON</button>
+              </div>
+            </div>
+
+            <div id="note-box-${escHtml(item.id)}" class="${noteVal ? '' : 'hidden'} mt-3 pt-3 border-t border-dashed border-[#d4c4a8]">
+              <label class="block text-[11px] font-semibold uppercase tracking-wider text-muted mb-1">Personal Study Note (Saved Locally)</label>
+              <div class="flex gap-2">
+                <input type="text" data-note-input="${escHtml(item.id)}" value="${escHtml(noteVal)}" placeholder="Write exam cue, case link, or revision note..." class="flex-1 rounded-lg border border-[#cfc0a5] bg-ivory px-3 py-1.5 text-xs text-ink focus:outline-none focus:ring-2 focus:ring-gold/50" />
+                <button type="button" data-save-note="${escHtml(item.id)}" class="px-3 py-1.5 rounded-lg bg-forest text-ivory text-xs font-semibold hover:bg-forestDark">Save</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach delegated handlers
+      container.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const action = btn.getAttribute('data-action');
+          const id = btn.getAttribute('data-id');
+          const item = findEntryById(id);
+          if (!item) return;
+
+          if (action === 'listen') {
+            if (state.speakingId === id) {
+              stopSpeech();
+            } else {
+              speakText(`${item.ref}. ${item.title}. ${item.summary}`, id);
+            }
+          } else if (action === 'bookmark') {
+            state.bookmarks[id] = !state.bookmarks[id];
+            savePersistedState();
+            renderEntries();
+            showToast(state.bookmarks[id] ? `Bookmarked ${item.ref}` : `Removed ${item.ref} from bookmarks`);
+          } else if (action === 'copy') {
+            copyToClipboard(`${item.citation} — ${item.title}: ${item.summary}`, `Copied citation for ${item.ref}`);
+          } else if (action === 'note') {
+            const box = document.getElementById(`note-box-${id}`);
+            if (box) {
+              box.classList.toggle('hidden');
+              const inp = box.querySelector('input');
+              if (inp && !box.classList.contains('hidden')) inp.focus();
+            }
+          } else if (action === 'json') {
+            state.inspectedEntry = item;
+            state.jsonEndpoint = 'selected';
+            document.getElementById('jsonEndpointSelect').value = 'selected';
+            renderJsonPlayground();
+            document.getElementById('playground').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Loaded ${item.ref} into JSON Playground`);
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-save-note]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-save-note');
+          const inp = container.querySelector(`[data-note-input="${id}"]`);
+          if (inp) {
+            state.notes[id] = inp.value.trim();
+            savePersistedState();
+            showToast('Study note saved');
+            renderEntries();
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-tag-search]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tag = btn.getAttribute('data-tag-search');
+          state.searchQuery = tag;
+          state.globalSearch = true;
+          document.getElementById('searchInput').value = tag;
+          document.getElementById('globalSearchToggle').checked = true;
+          document.getElementById('clearSearchBtn').classList.remove('hidden');
+          renderEntries();
+        });
+      });
+    }
+
+    function findEntryById(id) {
+      for (const volId of Object.keys(ENTRIES)) {
+        const found = ENTRIES[volId].find(e => e.id === id);
+        if (found) return Object.assign({ _volId: volId }, found);
+      }
+      return null;
+    }
+
+    function selectVolume(volId, shouldScroll) {
+      const vol = VOLUMES.find(v => v.id === volId);
+      if (!vol) return;
+      state.activeVolume = volId;
+      state.topicFilter = 'all';
+      state.bookmarksOnly = false;
+      document.getElementById('bookmarksOnlyToggle').checked = false;
+
+      document.getElementById('activeVolumeHeading').textContent = `${vol.title} (${vol.deva})`;
+      document.getElementById('activeVolumeSubtitle').textContent = vol.subtitle;
+
+      renderCollectionCards();
+      renderVolumeTabs();
+      populateFiltersForVolume();
+      renderEntries();
+
+      if (shouldScroll) {
+        document.getElementById('reader').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function jumpToEntryById(id) {
+      const found = findEntryById(id);
+      if (!found) return false;
+
+      if (found._volId !== state.activeVolume) {
+        selectVolume(found._volId, false);
+      }
+      if (state.topicFilter !== 'all' || state.searchQuery || state.bookmarksOnly) {
+        state.topicFilter = 'all';
+        state.searchQuery = '';
+        state.bookmarksOnly = false;
+        document.getElementById('searchInput').value = '';
+        document.getElementById('bookmarksOnlyToggle').checked = false;
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+        populateFiltersForVolume();
+        renderEntries();
+      }
+
+      const el = document.getElementById(`entry-${found.id}`);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.classList.remove('jump-highlight');
+        void el.offsetWidth;
+        el.classList.add('jump-highlight');
+        showToast(`Jumped to ${found.ref}`);
+        return true;
+      }
+      return false;
+    }
+
+    function handleDirectJump() {
+      const inp = document.getElementById('directJumpInput');
+      if (!inp) return;
+      const raw = inp.value.trim().toLowerCase();
+      if (!raw) {
+        showToast('Enter an Article, Section, Year, or Case name (e.g., Art 21, BNS 103, 1973)');
+        return;
+      }
+
+      // Search active volume first, then all volumes
+      const order = [state.activeVolume, ...Object.keys(ENTRIES).filter(k => k !== state.activeVolume)];
+      let match = null;
+      for (const volId of order) {
+        match = ENTRIES[volId].find(e => {
+          const aliases = (e.aliases || []).map(a => a.toLowerCase());
+          return e.ref.toLowerCase() === raw || aliases.includes(raw);
+        });
+        if (match) break;
+      }
+      if (!match) {
+        for (const volId of order) {
+          match = ENTRIES[volId].find(e => {
+            const hay = `${e.ref} ${e.title} ${(e.aliases || []).join(' ')}`.toLowerCase();
+            return hay.includes(raw);
+          });
+          if (match) break;
+        }
+      }
+
+      if (match) {
+        jumpToEntryById(match.id);
+      } else {
+        showToast(`No direct match for "${inp.value.trim()}" — try full-text search`);
+      }
+    }
+
+    // =========================================================================
+    // 6. CRIMINAL LAW MAPPER, PREAMBLE & JSON PLAYGROUND
+    // =========================================================================
+    function renderMapper() {
+      const tbody = document.getElementById('mapperTableBody');
+      if (!tbody) return;
+      const q = state.mapperQuery.trim().toLowerCase();
+      const rows = CRIMINAL_MAPPER.filter(r => {
+        if (state.mapperFilter !== 'all' && r.code !== state.mapperFilter) return false;
+        if (!q) return true;
+        return `${r.code} ${r.oldSec} ${r.newSec} ${r.subject}`.toLowerCase().includes(q);
+      });
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-muted text-sm">No matching section mappings found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-parchment/70 transition-colors">
+          <td class="px-4 py-3 font-semibold text-xs"><span class="px-2 py-0.5 rounded bg-forest/10 text-forestDark">${escHtml(r.code)}</span></td>
+          <td class="px-4 py-3 font-mono text-xs text-muted">${escHtml(r.oldSec)}</td>
+          <td class="px-4 py-3 font-mono text-xs font-bold text-crimson">${escHtml(r.newSec)}</td>
+          <td class="px-4 py-3 text-xs sm:text-sm text-ink">${escHtml(r.subject)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderPreamble() {
+      const data = PREAMBLE_TEXTS[state.preambleLang] || PREAMBLE_TEXTS.en;
+      const titleEl = document.getElementById('preambleTitle');
+      const textEl = document.getElementById('preambleText');
+      const footEl = document.getElementById('preambleFootnote');
+      if (titleEl) {
+        titleEl.textContent = data.title;
+        titleEl.className = state.preambleLang === 'en'
+          ? 'font-editorial text-xl text-crimson font-semibold mb-3'
+          : 'font-deva text-xl text-crimson font-semibold mb-3';
+      }
+      if (textEl) {
+        textEl.textContent = data.text;
+        textEl.className = state.preambleLang === 'en'
+          ? 'text-base sm:text-lg leading-relaxed text-ink font-editorial'
+          : 'text-base sm:text-lg leading-relaxed text-ink font-deva';
+      }
+      if (footEl) footEl.textContent = data.note;
+    }
+
+    function getCurrentJsonPayload() {
+      const ep = state.jsonEndpoint;
+      if (ep === 'mapper') {
+        return {
+          repository: 'Bharatiya Vidhi Granthalaya',
+          curator: 'Shubham Kumar Singh, Assistant Professor, S-VYASA Deemed to be University',
+          effective_date: '2024-07-01',
+          total_mappings: CRIMINAL_MAPPER.length,
+          mappings: CRIMINAL_MAPPER
+        };
+      }
+      if (ep === 'selected') {
+        return state.inspectedEntry || {
+          note: 'Click "Inspect JSON" on any legal entry in the reader above to view its structured record here.',
+          sample: ENTRIES.constitution[0]
+        };
+      }
+      const vol = VOLUMES.find(v => v.id === ep) || VOLUMES[0];
+      const items = ENTRIES[vol.id] || [];
+      return {
+        repository: 'Bharatiya Vidhi Granthalaya',
+        curator: 'Shubham Kumar Singh, Assistant Professor, S-VYASA Deemed to be University',
+        updated: '2026-12-29',
+        volume: { id: vol.id, title: vol.title, devanagari: vol.deva, count: items.length },
+        entries: items
+      };
+    }
+
+    function renderJsonPlayground() {
+      const out = document.getElementById('jsonOutput');
+      const meta = document.getElementById('jsonMetaLabel');
+      const sizeEl = document.getElementById('jsonSizeLabel');
+      const sel = document.getElementById('jsonEndpointSelect');
+      if (!out) return;
+
+      const payload = getCurrentJsonPayload();
+      const str = JSON.stringify(payload, null, 2);
+      out.textContent = str;
+      const endpointText = sel && sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : '/api/v1/constitution.json';
+      if (meta) meta.textContent = `GET ${endpointText} · 200 OK`;
+      if (sizeEl) sizeEl.textContent = `${(new Blob([str]).size / 1024).toFixed(1)} KB`;
+    }
+
+    function downloadCurrentJson() {
+      const payload = getCurrentJsonPayload();
+      const str = JSON.stringify(payload, null, 2);
+      const blob = new Blob([str], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bharatiya_vidhi_${state.jsonEndpoint}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded bharatiya_vidhi_${state.jsonEndpoint}.json`);
+    }
+
+    // =========================================================================
+    // 7. INITIALISATION & EVENT WIRING
+    // =========================================================================
+    function init() {
+      loadPersistedState();
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      }
+
+      // Nav Saved button
+      const navBookmarksBtn = document.getElementById('navBookmarksBtn');
+      if (navBookmarksBtn) {
+        navBookmarksBtn.addEventListener('click', () => {
+          state.bookmarksOnly = !state.bookmarksOnly;
+          state.globalSearch = state.bookmarksOnly;
+          document.getElementById('bookmarksOnlyToggle').checked = state.bookmarksOnly;
+          document.getElementById('globalSearchToggle').checked = state.globalSearch;
+          renderEntries();
+          document.getElementById('reader').scrollIntoView({ behavior: 'smooth' });
+          showToast(state.bookmarksOnly ? 'Showing saved bookmarks' : 'Showing all entries');
+        });
+      }
+
+      // Drone & Speech controls
+      document.getElementById('heroDroneBtn').addEventListener('click', toggleDrone);
+      document.getElementById('readerDroneBtn').addEventListener('click', toggleDrone);
+      document.getElementById('stopSpeechBtn').addEventListener('click', () => {
+        stopSpeech();
+        showToast('Audio stopped');
+      });
+
+      // Reader Filters & Direct Jump
+      document.getElementById('topicFilterSelect').addEventListener('change', (e) => {
+        state.topicFilter = e.target.value;
+        renderEntries();
+      });
+
+      document.getElementById('jumpSelect').addEventListener('change', (e) => {
+        if (e.target.value) jumpToEntryById(e.target.value);
+      });
+
+      document.getElementById('directJumpBtn').addEventListener('click', handleDirectJump);
+      document.getElementById('directJumpInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') handleDirectJump();
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+        renderEntries();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderEntries();
+      });
+
+      document.getElementById('globalSearchToggle').addEventListener('change', (e) => {
+        state.globalSearch = e.target.checked;
+        renderEntries();
+      });
+      document.getElementById('bookmarksOnlyToggle').addEventListener('change', (e) => {
+        state.bookmarksOnly = e.target.checked;
+        renderEntries();
+      });
+
+      // Mapper controls
+      document.querySelectorAll('.map-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mapperFilter = btn.getAttribute('data-map-filter');
+          document.querySelectorAll('.map-filter-btn').forEach(b => {
+            const active = b.getAttribute('data-map-filter') === state.mapperFilter;
+            b.className = active
+              ? 'map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-forest text-ivory'
+              : 'map-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-ivory border border-[#cfc0a5] text-ink hover:border-gold';
+          });
+          renderMapper();
+        });
+      });
+      document.getElementById('mapperSearchInput').addEventListener('input', (e) => {
+        state.mapperQuery = e.target.value;
+        renderMapper();
+      });
+
+      // Preamble controls
+      document.getElementById('preambleLangSelect').addEventListener('change', (e) => {
+        state.preambleLang = e.target.value;
+        renderPreamble();
+      });
+      document.getElementById('recitePreambleBtn').addEventListener('click', () => {
+        const p = PREAMBLE_TEXTS[state.preambleLang] || PREAMBLE_TEXTS.en;
+        speakText(`${p.title}. ${p.text}`, 'preamble');
+      });
+
+      // JSON Playground controls
+      document.getElementById('jsonEndpointSelect').addEventListener('change', (e) => {
+        state.jsonEndpoint = e.target.value;
+        renderJsonPlayground();
+      });
+      document.getElementById('copyJsonBtn').addEventListener('click', () => {
+        const out = document.getElementById('jsonOutput');
+        if (out) copyToClipboard(out.textContent, 'JSON copied to clipboard');
+      });
+      document.getElementById('downloadJsonBtn').addEventListener('click', downloadCurrentJson);
+
+      // Initial render
+      selectVolume('constitution', false);
+      renderMapper();
+      renderPreamble();
+      renderJsonPlayground();
+      updateAudioButtons();
+      startWaveformLoop();
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
